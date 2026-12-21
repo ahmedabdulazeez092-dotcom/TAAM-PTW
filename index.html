@@ -50,7 +50,7 @@ textarea.in{min-height:84px;resize:vertical}
 
 /* shell */
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0 10px}
-.brand h1{margin:0;font-size:1.25rem;line-height:1.25}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-logo{display:block;width:100px;height:auto;max-height:42px;object-fit:contain;flex:0 0 auto}.brand h1{margin:0;font-size:1.25rem;line-height:1.25}
 .brand span{display:block;font:500 .75rem var(--mono);color:var(--muted);letter-spacing:.06em;direction:ltr;text-align:start}
 .me{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
 .tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:14px;overflow-x:auto}
@@ -305,7 +305,7 @@ function renderShell(){
   if(S.sess.user.role==='pa'||isCoord())tabs.push(['permits','التصاريح']);
   if(isCoord())tabs.push(['admin','الإدارة']);
   app.append(
-    h('header',{class:'top'},h('div',{class:'brand'},h('h1',null,'تصاريح العمل — '+(CFG.SITE_NAME||'')),h('span',null,'PERMIT TO WORK · LIVE BOARD')),
+    h('header',{class:'top'},h('div',{class:'brand'},h('img',{class:'brand-logo',src:'icons/taam-logo.webp',alt:'TAAM'}),h('div',null,h('h1',null,'تصاريح العمل — '+(CFG.SITE_NAME||'')),h('span',null,'PERMIT TO WORK · LIVE BOARD'))) ,
       h('div',{class:'me'},h('span',null,u.name+' · '+ROLEAR[u.role]),h('button',{class:'btn sm',type:'button',onclick:pinForm},'تغيير PIN'),h('button',{class:'btn sm',type:'button',onclick:function(){doLogout(false)}},'خروج'))),
     h('nav',{class:'tabs'},tabs.map(function(t){var b=h('button',{type:'button','aria-current':String(S.tab===t[0]),onclick:function(){S.tab=t[0];S.sel='';renderShell();renderView();}},t[1]);
       if(t[0]==='admin')b.append(h('span',{class:'badge num',id:'badge',hidden:!S.pending},S.pending));return b;})),
