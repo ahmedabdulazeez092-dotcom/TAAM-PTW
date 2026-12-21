@@ -345,7 +345,14 @@ function permitModal(id){
   row('طُلب التفعيل',p.requested_at&&p.status!=='planned'?h('span',{class:'num'},fmt(p.requested_at)):'');row('اعتمده',p.approved_by||'');row('وقت التفعيل',p.activated_at?h('span',{class:'num'},fmt(p.activated_at)):'');row('وقت الإغلاق',p.closed_at?h('span',{class:'num'},fmt(p.closed_at)):'');
   var btns=h('div',{class:'mbtns'});
   var me=S.sess.user;
-  if(p.status==='planned'&&canAct()&&!isSafety())btns.append(h('button',{class:'btn primary',type:'button',onclick:function(){activateForm(p)}},'طلب تفعيل'));
+  var baghdadNow=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Baghdad'}));var baghdadToday=baghdadNow.getFullYear()+'-'+pad(baghdadNow.getMonth()+1)+'-'+pad(baghdadNow.getDate());var validForReactivation=!!p.expiration_date&&String(p.expiration_date).slice(0,10)>=baghdadToday;
+  if((p.status==='planned'||(p.status==='closed'&&validForReactivation))&&canAct()&&!isSafety())btns.append(h('button',{class:'btn primary',type:'button',onclick:function(){activateForm(p)}},p.status==='closed'?'طلب إعادة التفعيل':'طلب تفعيل'));
+  if(p.validation_date)row('تاريخ التحقق',p.validation_date);
+  if(p.expiration_date)row('تاريخ انتهاء الصلاحية',p.expiration_date);
+  if(p.remain_days!=null)row('الأيام المتبقية',String(p.remain_days));
+  if(p.priority!=null)row('الأولوية',String(p.priority));
+  if(p.planned_pa_name)row('PA حسب الجدول',p.planned_pa_name);
+  if(p.comments)row('ملاحظات',p.comments);
   if(p.status==='pending'&&isSafety()){btns.append(h('button',{class:'btn primary',type:'button',onclick:function(){approvePermit(p)}},'موافقة على التفعيل'),h('button',{class:'btn danger',type:'button',onclick:function(){rejectForm(p)}},'رفض'));}
   if(p.status==='pending'&&(isCoord()||p.pa_id===me.id))btns.append(armBtn('إلغاء الطلب','تأكيد الإلغاء',function(){cancelReq(p)}));
   if(p.status==='active'&&(isCoord()||p.pa_id===me.id))btns.append(armBtn('إغلاق التصريح','تأكيد الإغلاق',function(b){closePermit(p.id,b)},'primary'));
@@ -356,7 +363,7 @@ function permitModal(id){
 }
 
 /* ---------- approvals ---------- */
-function approvePermit(p,btn){if(btn)btn.disabled=true;call('approve_permit',{p_id:p.id}).then(function(r){if(r.error){toast('تعذرت الموافقة','ربما عولج الطلب مسبقاً');}else{closeModal();toast('تمت الموافقة',p.ptw_no+' · ظهر على الخريطة');}return refresh(false);}).catch(function(){toast('تعذرت الموافقة','');if(btn)btn.disabled=false;});}
+function approvePermit(p,btn){if(btn)btn.disabled=true;call('approve_permit',{p_id:p.id}).then(function(r){if(r.error){toast('تعذرت الموافقة',r.error==='request_expired'?'انتهى وقت الطلب. أرسل PA طلباً جديداً.':'ربما عولج الطلب مسبقاً');}else{closeModal();toast('تمت الموافقة',p.ptw_no+' · ظهر على الخريطة');}return refresh(false);}).catch(function(){toast('تعذرت الموافقة','');if(btn)btn.disabled=false;});}
 function rejectForm(p){
   var why=h('textarea',{class:'in',dir:'auto',placeholder:'سبب الرفض (يظهر للـ PA)'}),er=h('div',{class:'err'}),go=h('button',{class:'btn danger',type:'button'},'تأكيد الرفض');
   go.addEventListener('click',function(){if(!why.value.trim()){er.textContent='اكتب سبب الرفض';return;}go.disabled=true;
@@ -529,7 +536,7 @@ function activateForm(p){
     paSel=h('select',{class:'in'},pas.map(function(u){return h('option',{value:u.id,selected:u.id===S.sess.user.id},u.name)}));}
   go.addEventListener('click',function(){er.textContent='';var ar=area.get();if(!ar.area_id&&!ar.area_text){er.textContent='اختر المنطقة أو اكتب اسمها';return;}go.disabled=true;
     call('activate_permit',{p_id:p.id,p_area:ar.area_id,p_area_text:ar.area_text,p_pob:pob.get(),p_pa:paSel?paSel.value:null}).then(function(r){
-      if(r.error){er.textContent=r.error==='not_planned'?'التصريح مفعّل مسبقاً':'تعذر التفعيل';return;}
+      if(r.error){er.textContent=r.error==='not_planned'?'التصريح مفعّل مسبقاً':(r.error==='expired'?'انتهت صلاحية التصريح':(r.error==='missing_expiration_date'?'لا يمكن إعادة التفعيل قبل تحديد تاريخ انتهاء الصلاحية':(r.error==='request_expired'?'انتهى وقت الطلب بانتهاء الشفت. أرسل طلباً جديداً.':'تعذر التفعيل')));return;}
       closeModal();toast('أُرسل طلب التفعيل',p.ptw_no+' · بانتظار موافقة مدير السلامة');return refresh(false);
     }).catch(function(){er.textContent='تعذر الحفظ، تحقق من الاتصال';}).then(function(){go.disabled=false;});});
   modal('طلب تفعيل '+p.ptw_no,h('div',{style:'display:grid;gap:12px'},h('div',{class:'hint'},'لن يظهر التصريح على الخريطة قبل موافقة مدير السلامة.'),h('div',{class:'desc ltr'},(p.description||p.sub_location||'')+(p.sub_location&&p.description?'\n📍 '+p.sub_location:'')),tagFor(p),
@@ -603,27 +610,36 @@ function adminAreas(v){
 }
 function loadXLSX(){return new Promise(function(res,rej){if(window.XLSX)return res();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=rej;document.head.append(s);});}
 function normType(t){t=String(t||'').toLowerCase();if(/none|non/.test(t))return'nonNaked';if(/naked|hot|spark/.test(t))return'naked';if(/cold|cwp/.test(t))return'cwp';return'';}
+function excelDate(v){
+  if(v==null||v==='')return'';
+  if(v instanceof Date&&!isNaN(v.getTime()))return v.getFullYear()+'-'+pad(v.getMonth()+1)+'-'+pad(v.getDate());
+  if(typeof v==='number'&&isFinite(v)){var d=new Date(Date.UTC(1899,11,30)+Math.round(v)*86400000);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+  var z=String(v).trim(),m;
+  if((m=z.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/)))return m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);
+  if((m=z.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return m[1]+'-'+pad(+m[2])+'-'+pad(+m[3]);
+  return '';
+}
 function adminImport(v){
   var out=h('div'),file=h('input',{type:'file',accept:'.xlsx,.xls,.csv',class:'in'});
   v.append(h('div',{class:'panel'},h('h2',null,'استيراد سجل الطلبات اليومي (PTW Request)'),h('div',{class:'card',style:'border:0;box-shadow:none'},
-    h('p',{class:'hint',style:'margin:0'},'اختر ملف الإكسل (ورقة Request). يقرأ الأعمدة: PTW No, Location, Sub Location, Description, Type, Project, Shift, Man power. التصاريح المكررة والمفتوحة تُتجاهل، وتُضاف الجديدة بحالة «بانتظار التفعيل».'),file,out)));
+    h('p',{class:'hint',style:'margin:0'},'اختر ملف الإكسل (ورقة Request). يقرأ بيانات التصريح والصلاحية والأولوية واسم PA والملاحظات. أرقام PTW الموجودة يتم تحديثها دون تغيير حالة التفعيل.'),file,out)));
   file.addEventListener('change',function(){var f=file.files[0];if(!f)return;out.textContent='جارٍ القراءة…';
     loadXLSX().then(function(){return f.arrayBuffer()}).then(function(buf){
       var wb=XLSX.read(buf,{type:'array'}),ws=wb.Sheets['Request']||wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''}),hi=-1,i;
       for(i=0;i<Math.min(rows.length,15);i++)if(rows[i].some(function(c){return/^ptw\s*no/i.test(String(c).trim())})){hi=i;break;}
       if(hi<0){out.textContent='لم أجد صف العناوين (PTW No).';return;}
       var hd=rows[hi].map(function(c){return String(c).toLowerCase().replace(/\s+/g,' ').trim()}),ix=function(re){for(var k=0;k<hd.length;k++)if(re.test(hd[k]))return k;return-1;};
-      var c={no:ix(/^ptw no/),loc:ix(/^location/),sub:ix(/^sub location/),desc:ix(/^description/),type:ix(/^type/),proj:ix(/^project/),shift:ix(/^shift/),mp:ix(/man ?power/)};
+      var c={no:ix(/^ptw no/),loc:ix(/^location/),sub:ix(/^sub location/),desc:ix(/^description/),type:ix(/^type/),proj:ix(/^project/),shift:ix(/^shift/),mp:ix(/man ?power/),valid:ix(/^date of validation|^validation date/),expire:ix(/^date of expiration|^expiration date/),remain:ix(/^remain days|^remaining days/),priority:ix(/^priority/),pa:ix(/^pa name|^planned pa name/),comments:ix(/^comments?|^remarks/)};
       var ids={};S.areas.forEach(function(a){ids[a.id]=1});
       var data=[];rows.slice(hi+1).forEach(function(r){var no=String(r[c.no]||'').trim();if(!no)return;var t=normType(r[c.type]);if(!t)return;
         var sub=String(r[c.sub]||'').replace(/\s+/g,' ').trim(),g=guessArea(String(r[c.loc]||''),sub);
-        data.push({ptw_no:no,area_id:ids[g]?g:'',sub_location:sub,description:String(r[c.desc]||'').replace(/\s+/g,' ').trim(),type:t,project:String(r[c.proj]||'').trim(),shift:String(r[c.shift]||'Day').trim()||'Day',manpower:+r[c.mp]||0});});
+        data.push({ptw_no:no,area_id:ids[g]?g:'',sub_location:sub,description:String(r[c.desc]||'').replace(/\s+/g,' ').trim(),type:t,project:String(r[c.proj]||'').trim(),shift:String(r[c.shift]||'Day').trim()||'Day',manpower:+r[c.mp]||0,validation_date:c.valid>=0?excelDate(r[c.valid]):'',expiration_date:c.expire>=0?excelDate(r[c.expire]):'',remain_days:c.remain>=0?(parseInt(r[c.remain],10)||0):'',priority:c.priority>=0?(parseInt(r[c.priority],10)||0):'',planned_pa_name:c.pa>=0?String(r[c.pa]||'').trim():'',comments:c.comments>=0?String(r[c.comments]||'').trim():''});});
       out.textContent='';
       var noArea=data.filter(function(d){return!d.area_id}).length;
       out.append(h('p',null,'تم العثور على ',h('b',{class:'num'},data.length),' تصريح',noArea?' (منها '+noArea+' بدون منطقة مقترحة، يختارها الـ PA عند التفعيل)':''),
         h('div',{class:'scroll'},h('table',{style:'min-width:30rem'},h('thead',null,h('tr',null,['PTW','Type','Area','Sub location','Project'].map(function(x){return h('th',null,x)}))),h('tbody',null,data.slice(0,8).map(function(d){return h('tr',null,h('td',{class:'num'},d.ptw_no),h('td',null,TNAME[d.type]),h('td',{class:'ltr'},d.area_id||'—'),h('td',{class:'ltr'},d.sub_location),h('td',{class:'ltr'},d.project))})))),
         data.length>8?h('p',{class:'hint'},'… و'+(data.length-8)+' أخرى'):null,
-        h('button',{class:'btn primary',type:'button',onclick:function(e){e.target.disabled=true;call('import_permits',{p_rows:data}).then(function(r){toast('تم الاستيراد','أُضيف '+r.added+' تصريح · تُجاهل '+r.skipped+' (مكرر أو غير صالح)');file.value='';S.tab='permits';renderShell();return refresh(true);}).catch(function(){out.textContent='فشل الاستيراد';});}},'استيراد '+data.length+' تصريح'));
+        h('button',{class:'btn primary',type:'button',onclick:function(e){e.target.disabled=true;call('import_permits',{p_rows:data}).then(function(r){toast('اكتمل تحديث الجدول','أُضيف '+(r.added||0)+' · حُدّث '+(r.updated||0)+' · تُجاهل '+(r.skipped||0));file.value='';S.tab='permits';renderShell();return refresh(true);}).catch(function(){out.textContent='فشل الاستيراد';});}},'استيراد '+data.length+' تصريح'));
     }).catch(function(){out.textContent='تعذرت قراءة الملف (تحقق من الاتصال بالإنترنت).';});});
 }
 
