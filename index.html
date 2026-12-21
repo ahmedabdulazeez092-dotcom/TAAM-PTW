@@ -159,6 +159,14 @@ tr.detail td{background:var(--surface2);padding:8px 12px 12px}
   .row2{grid-template-columns:1fr}
 }
 </style>
+<meta name="theme-color" content="#D71920">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TAAM PTW">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -624,6 +632,16 @@ S.sound=ls('ptw.sound')!=='0';
 var saved=null;try{saved=JSON.parse(ls('ptw.sess')||'null');}catch(e){}
 if(saved&&saved.token&&saved.user){S.sess=saved;startApp();}else renderLogin('');
 })();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./service-worker.js').catch(function (err) {
+      console.warn('TAAM PTW offline shell registration failed:', err);
+    });
+  });
+}
 </script>
 </body>
 </html>
