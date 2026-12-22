@@ -596,9 +596,28 @@ function permitForm(p){
 
 /* ---------- admin ---------- */
 function viewAdmin(v){
-  var subs=[['users','المستخدمون'],['req','طلبات الحساب'],['areas','المناطق'],['import','استيراد السجل']];
+  var subs=[['monitor','Monitor · التصاريح الفعّالة'],['users','المستخدمون'],['req','طلبات الحساب'],['areas','المناطق'],['import','استيراد السجل']];
   v.append(h('div',{class:'sub'},subs.map(function(s){var b=h('button',{class:'chip',type:'button','aria-pressed':String(S.sub===s[0]),onclick:function(){S.sub=s[0];renderView();}},s[1]);if(s[0]==='req'&&S.pending)b.append(h('span',{class:'badge num'},S.pending));return b;})));
-  if(S.sub==='users')adminUsers(v);else if(S.sub==='req')adminReq(v);else if(S.sub==='areas')adminAreas(v);else adminImport(v);
+  if(S.sub==='monitor')adminMonitor(v);else if(S.sub==='users')adminUsers(v);else if(S.sub==='req')adminReq(v);else if(S.sub==='areas')adminAreas(v);else adminImport(v);
+}
+function adminMonitor(v){
+  var list=filtered(active()).slice().sort(function(a,b){return String(a.ptw_no).localeCompare(String(b.ptw_no),undefined,{numeric:true});});
+  var total=sumBy(list),count=total.naked+total.nonNaked+total.cwp;
+  var projects=[];S.permits.forEach(function(p){if(p.status==='active'&&p.project&&projects.indexOf(p.project)<0)projects.push(p.project)});projects.sort();
+  var area=h('select',{class:'in',style:'max-width:220px',onchange:function(e){S.f.area=e.target.value;renderView();}},h('option',{value:''},'كل المناطق'),S.areas.map(function(a){return h('option',{value:a.id,selected:S.f.area===a.id},a.name)}));
+  var type=h('select',{class:'in',style:'max-width:220px',onchange:function(e){S.f.type=e.target.value;renderView();}},h('option',{value:''},'كل الأنواع'),TYPES.map(function(t){return h('option',{value:t.k,selected:S.f.type===t.k},t.en)}));
+  var project=h('select',{class:'in',style:'max-width:220px',onchange:function(e){S.f.project=e.target.value;renderView();}},h('option',{value:''},'كل المشاريع'),projects.map(function(x){return h('option',{value:x,selected:S.f.project===x},x)}));
+  v.append(h('div',{class:'bar'},h('span',{class:'pill'},h('i',{class:'dot '+S.conn}),S.conn==='live'?'متصل':'جارٍ الاتصال'),h('span',{class:'sp'}),h('button',{class:'btn sm',type:'button',onclick:function(){S.f={project:'',area:'',type:''};renderView();}},'مسح الفلاتر')));
+  v.append(h('div',{class:'totals'},h('div',{class:'tot'},h('b',{class:'num'},count),h('small',null,'Total active PTW')),h('div',{class:'tot naked'},h('b',{class:'num'},total.naked),h('small',null,'Naked flame')),h('div',{class:'tot non'},h('b',{class:'num'},total.nonNaked),h('small',null,'Non naked flame')),h('div',{class:'tot cwp'},h('b',{class:'num'},total.cwp),h('small',null,'CWP')),h('div',{class:'tot'},h('b',{class:'num'},total.pob),h('small',null,'POB'))));
+  v.append(h('div',{class:'filters'},h('div',{class:'chips'},project,area,type)));
+  var grouped={};list.forEach(function(p){var key=p.area_id||p.area_text||'بدون منطقة';(grouped[key]=grouped[key]||[]).push(p)});
+  v.append(h('div',{class:'panel'},h('h2',null,'التصاريح الفعّالة حالياً'),list.length?h('div',{class:'list'},list.map(function(p){return h('div',{class:'pc '+p.type},h('div',{class:'r1'},h('span',{class:'no'},p.ptw_no),tagFor(p),h('span',{class:'tag st active'},'نشط'),p.project?h('span',{class:'hint ltr'},p.project):null),h('div',{class:'d ltr'},p.description||p.sub_location||'—'),h('div',{class:'m'},h('span',{class:'ltr'},'📍 '+areaLabel(p)+(p.sub_location?' · '+p.sub_location:'')),p.pa_name?h('span',null,'👷 '+p.pa_name):null,p.activated_at?h('span',{class:'num ltr'},'⏱ '+fmt(p.activated_at)):null,p.shift?h('span',null,p.shift):null,p.manpower?h('span',null,'MP '+p.manpower):null),h('button',{class:'btn sm',type:'button',onclick:function(){monitorPermitDetails(p);}},'عرض التفاصيل'))})):h('div',{class:'empty'},'لا توجد تصاريح فعّالة ضمن الفلاتر الحالية')));
+  v.append(h('div',{class:'panel'},h('h2',null,'ملخص التصاريح حسب المنطقة'),Object.keys(grouped).length?h('div',{class:'scroll'},h('table',null,h('thead',null,h('tr',null,h('th',null,'Area'),h('th',{class:'c'},'Active PTW'),h('th',{class:'c'},'POB'))),h('tbody',null,Object.keys(grouped).map(function(k){var z=sumBy(grouped[k]);return h('tr',null,h('td',null,k),h('td',{class:'c num'},grouped[k].length),h('td',{class:'c num'},z.pob));})))):h('div',{class:'empty'},'لا توجد بيانات')));
+}
+function monitorPermitDetails(p){
+  var kv=h('dl',{class:'kv'});function row(k,val){if(val!=null&&val!=='')kv.append(h('dt',null,k),h('dd',null,val));}
+  row('رقم التصريح',p.ptw_no);row('الحالة','نشط');row('النوع',TNAME[p.type]);row('المنطقة',areaLabel(p));row('الموقع الفرعي',p.sub_location);row('المشروع',p.project);row('الشفت',p.shift);row('PA',p.pa_name);row('عدد العمال',p.manpower);row('POB',p.pob);row('وقت الطلب',p.requested_at&&fmt(p.requested_at));row('وقت الاعتماد',p.approved_at&&fmt(p.approved_at));row('وقت التفعيل',p.activated_at&&fmt(p.activated_at));row('تاريخ انتهاء الصلاحية',p.expiration_date);
+  modal('تفاصيل التصريح '+p.ptw_no,h('div',{style:'display:grid;gap:12px'},kv,p.description?h('div',{class:'desc'},p.description):null,h('p',{class:'hint'},'وضع المشاهدة فقط — لا توجد إجراءات تعديل أو اعتماد أو إغلاق.')));
 }
 function userForm(u){
   var ed=!!u,x=u||{};
