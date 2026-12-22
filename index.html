@@ -29,7 +29,17 @@ button{cursor:pointer}
 .ltr{direction:ltr;text-align:start;unicode-bidi:plaintext}
 
 /* login */
-.login{max-width:420px;margin:8vh auto 0;display:grid;gap:14px}
+.login-screen{position:fixed;inset:0;z-index:20;overflow:auto;display:flex;justify-content:center;align-items:flex-start;background:#071a36 url("login-hero.webp") center center/cover no-repeat;padding:0;}
+.login-screen:before{content:"";position:absolute;inset:0;background:transparent;pointer-events:none}
+.login{position:relative;width:min(37.2vw,620px);min-width:430px;margin:25.8vh auto 0;display:grid;gap:8px;z-index:1}
+.login h1{margin:0;text-align:center;font-size:1.45rem;color:#102b59}
+.login .sub{color:#102b59;font:600 .82rem var(--mono);letter-spacing:0;direction:ltr;text-align:center}
+.login-card{background:rgba(255,255,255,.98);border:2px solid #df1717;border-radius:28px;box-shadow:0 12px 34px rgba(0,0,0,.2);padding:18px 24px 14px;display:grid;gap:9px}
+.login-card .field{gap:3px}.login-card .field>label{color:#102b59;font-weight:700}
+.login-card .in{min-height:42px;border:1px solid #aab8cf;border-radius:12px}
+.login-card .btn.primary{background:#d71920;border-color:#d71920;color:#fff;min-height:44px;border-radius:12px;font-size:1rem}
+.login-card .linkbtn{color:#c9151c;justify-self:center;font-weight:700}
+.login-brandline{display:none}
 .login h1{margin:0;font-size:1.5rem}
 .login .sub{color:var(--muted);font:500 .8rem var(--mono);letter-spacing:.06em;direction:ltr;text-align:start}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;display:grid;gap:12px}
@@ -47,6 +57,15 @@ textarea.in{min-height:84px;resize:vertical}
 .err{color:var(--bad);font-size:.9rem;min-height:1.2em}
 .hint{color:var(--muted);font-size:.84rem}
 .linkbtn{background:none;border:0;color:var(--accent);padding:4px;text-decoration:underline;justify-self:start}
+
+@media(max-width:800px){
+  .login-screen{position:relative;min-height:100vh;align-items:center;padding:24px 16px;background:linear-gradient(145deg,#071a36,#123d70 58%,#e66b20);}
+  .login{width:min(100%,460px);min-width:0;margin:0 auto;gap:12px}
+  .login-brandline{display:block;text-align:center;color:#fff;font-weight:800;letter-spacing:.04em;margin-bottom:8px}
+  .login h1,.login .sub{color:#fff}
+  .login-card{border-radius:20px;padding:20px 18px 16px}
+}
+@media(min-width:801px) and (max-height:700px){.login{margin-top:23vh}.login-card{padding:12px 20px;gap:6px}.login-card .in{min-height:36px}.login-card .btn.primary{min-height:38px}}
 
 /* shell */
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0 10px}
@@ -253,14 +272,14 @@ function renderLogin(msg){
   var ph=h('input',{class:'in ltr',id:'ph',type:'tel',inputmode:'tel',autocomplete:'username',placeholder:'07xx xxx xxxx'});
   var pin=h('input',{class:'in ltr',id:'pin',type:'password',inputmode:'numeric',autocomplete:'current-password',placeholder:'• • • • • •',maxlength:'8'});
   var er=h('div',{class:'err',role:'alert'},msg||''),go=h('button',{class:'btn primary',type:'submit'},'دخول');
-  var form=h('form',{class:'card',onsubmit:function(e){e.preventDefault();er.textContent='';go.disabled=true;
+  var form=h('form',{class:'login-card',onsubmit:function(e){e.preventDefault();er.textContent='';go.disabled=true;
     rpc('login',{p_phone:ph.value,p_pin:pin.value}).then(function(r){
       if(r.error){er.textContent={invalid:'رقم الهاتف أو الرمز غير صحيح',locked:'تم قفل الدخول 10 دقائق بعد محاولات خاطئة كثيرة',pending:'طلبك قيد المراجعة من مكتب الـ PTW'}[r.error]||'تعذر الدخول';return;}
       S.sess=r;ls('ptw.sess',JSON.stringify(r));startApp();
     }).catch(function(){er.textContent='تعذر الاتصال بالخادم';}).then(function(){go.disabled=false;});}},
     field('رقم الهاتف',ph),field('الرمز السري PIN',pin),er,go,
     h('button',{type:'button',class:'linkbtn',onclick:requestForm},'ليس لديك حساب؟ اطلب حساب PA'));
-  app.append(h('div',{class:'login'},h('div',null,h('h1',null,'لوحة تصاريح العمل — '+(CFG.SITE_NAME||'')),h('div',{class:'sub'},'PERMIT TO WORK · LIVE BOARD')),form));
+  app.append(h('div',{class:'login-screen'},h('div',{class:'login'},h('div',{class:'login-brandline'},'TAAM ENGINEERING  |  TOTALENERGIES'),h('div',null,h('h1',null,'تسجيل الدخول'),h('div',{class:'sub'},'SECURE ACCESS · PERMIT TO WORK')),form)));
   if(!CFG.SUPABASE_URL||/YOUR-PROJECT/.test(CFG.SUPABASE_URL))er.textContent='لم يتم ضبط config.js بعد (رابط Supabase والمفتاح).';
 }
 function requestForm(){
@@ -455,8 +474,16 @@ function viewBoard(v){
   if(!rows.length)tb.append(h('tr',null,h('td',{colspan:6,class:'empty'},'لا توجد تصاريح نشطة'+(S.f.project||S.f.area||S.f.type?' ضمن الفلتر':''))));
   else tb.append(h('tr',{class:'total'},h('td',{class:'ltr'},'Total'),h('td',null,all+' تصريح'),h('td',{class:'c num'},tot.pob),h('td',{class:'c num'},tot.naked),h('td',{class:'c num'},tot.nonNaked),h('td',{class:'c num'},tot.cwp)));
   v.append(h('div',{class:'panel'},h('h2',null,'Active layout حسب المنطقة'),h('div',{class:'scroll'},h('table',null,h('thead',null,h('tr',null,h('th',null,'Area name'),h('th',null,'HSE (PA)'),h('th',{class:'c'},'POB'),h('th',{class:'c'},'Naked flame'),h('th',{class:'c'},'Non naked flame'),h('th',{class:'c'},'CWP'))),tb))));
-  var recent=S.permits.filter(function(p){return p.status==='closed'});
-  if(recent.length)v.append(h('div',{class:'panel'},h('h2',null,'أُغلقت خلال آخر 24 ساعة'),h('div',{class:'list'},recent.map(function(p){return permitCard(p)}))));
+  // Show permits closed today or yesterday using Baghdad local dates.
+  var baghdadDate=function(value){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));};
+  var todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var todayMap={};todayParts.forEach(function(x){todayMap[x.type]=x.value;});
+  var todayKey=todayMap.year+'-'+todayMap.month+'-'+todayMap.day;
+  var yesterdayKey=new Date(Date.UTC(Number(todayMap.year),Number(todayMap.month)-1,Number(todayMap.day)-1)).toISOString().slice(0,10);
+  var recent=S.permits.filter(function(p){if(p.status!=='closed'||!p.closed_at)return false;var d=baghdadDate(p.closed_at);return d===todayKey||d===yesterdayKey;})
+    .sort(function(a,b){return new Date(b.closed_at)-new Date(a.closed_at);});
+  if(recent.length)v.append(h('div',{class:'panel'},h('h2',null,'التصاريح المغلقة اليوم وأمس'),h('div',{class:'list'},recent.map(function(p){return permitCard(p)}))));
+  else v.append(h('div',{class:'panel'},h('h2',null,'التصاريح المغلقة اليوم وأمس'),h('div',{class:'empty'},'لا توجد تصاريح مغلقة اليوم أو أمس')));
 }
 function cell(c,n){return h('td',{class:'c'},h('span',{class:'cnt '+(n>0?c:'z')},n>0?n:'·'));}
 function uniq(a){var o=[];a.forEach(function(x){if(x&&o.indexOf(x)<0)o.push(x)});return o;}
