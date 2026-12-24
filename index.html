@@ -521,7 +521,11 @@ function copySummary(){
 function viewPermits(v){
   var me=S.sess.user,q='';
   v.append(h('div',{class:'bar'},h('button',{class:'btn primary',type:'button',onclick:function(){permitForm(null)}},'+ تصريح جديد'),h('span',{class:'sp'})));
-  var planned=S.permits.filter(function(p){return p.status==='planned'}),mine=active().filter(function(p){return isCoord()||p.pa_id===me.id});
+  var baghdadNow=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Baghdad'}));
+  var baghdadToday=baghdadNow.getFullYear()+'-'+pad(baghdadNow.getMonth()+1)+'-'+pad(baghdadNow.getDate());
+  var planned=S.permits.filter(function(p){
+    return p.status==='planned'||(p.status==='closed'&&!!p.expiration_date&&String(p.expiration_date).slice(0,10)>=baghdadToday);
+  }),mine=active().filter(function(p){return isCoord()||p.pa_id===me.id});
   v.append(h('div',{class:'sech'},h('h3',null,isCoord()?'التصاريح النشطة':'تصاريحي النشطة'),h('span',{class:'hint'},mine.length)));
   v.append(h('div',{class:'panel'},mine.length?h('div',{class:'list'},mine.map(function(p){return permitCard(p,armBtn('إغلاق التصريح','تأكيد الإغلاق',function(b){closePermit(p.id,b)}))})):h('div',{class:'empty'},'لا توجد تصاريح نشطة')));
   var pend=S.permits.filter(function(p){return p.status==='pending'&&(isCoord()||p.pa_id===me.id)});
@@ -530,9 +534,9 @@ function viewPermits(v){
   var search=h('input',{class:'in ltr',placeholder:'بحث برقم التصريح أو الوصف أو الموقع',oninput:function(e){q=e.target.value.toLowerCase();draw();},style:'margin:12px 12px 0;width:calc(100% - 24px)'});
   function draw(){listEl.textContent='';var l=planned.filter(function(p){return!q||(p.ptw_no+' '+p.description+' '+p.sub_location+' '+p.project).toLowerCase().indexOf(q)>=0});
     if(!l.length)listEl.append(h('div',{class:'empty'},planned.length?'لا نتائج':'لا توجد تصاريح بانتظار التفعيل'+(isCoord()?'. استورد سجل الطلبات من تبويب الإدارة.':'')));
-    l.forEach(function(p){listEl.append(permitCard(p,h('button',{class:'btn primary sm',type:'button',onclick:function(e){e.stopPropagation();activateForm(p)}},'طلب تفعيل')))});}
+    l.forEach(function(p){listEl.append(permitCard(p,h('button',{class:'btn primary sm',type:'button',onclick:function(e){e.stopPropagation();activateForm(p)}},p.status==='closed'?'طلب إعادة التفعيل':'طلب تفعيل')))});}
   draw();
-  v.append(h('div',{class:'sech'},h('h3',null,'بانتظار التفعيل'),h('span',{class:'hint'},planned.length)),box);box.append(search,listEl);
+  v.append(h('div',{class:'sech'},h('h3',null,'بانتظار التفعيل / إعادة التفعيل'),h('span',{class:'hint'},planned.length)),box);box.append(search,listEl);
 }
 function areaPicker(val,txt){
   var cur=val||(txt?'__other':''),q=h('input',{class:'in',type:'search',placeholder:'ابحث عن المنطقة…','aria-label':'بحث عن المنطقة'}),
