@@ -197,7 +197,7 @@ tr.detail td{background:var(--surface2);padding:8px 12px 12px}
 var CFG=window.PTW_CONFIG||{};
 var TYPES=[{k:'naked',cls:'naked',en:'Naked flame',ar:'لهب مكشوف'},{k:'nonNaked',cls:'non',en:'Non naked flame',ar:'بدون لهب مكشوف'},{k:'cwp',cls:'cwp',en:'CWP',ar:'عمل بارد'}];
 var TNAME={naked:'Naked flame',nonNaked:'Non naked flame',cwp:'CWP'};
-var ROLEAR={pa:'PA',coordinator:'مكتب الـ PTW',safety:'مدير السلامة',viewer:'مشاهدة فقط'};
+var ROLEAR={pa:'PA',coordinator:'مكتب الـ PTW',safety:'مدير السلامة',viewer:'مشاهدة فقط',monitor:'مراقب إداري'};
 var MAPW=1623,MAPH=917,R=24;
 var COL={naked:{fill:'#FF0000',txt:'#fff',stroke:'#7a0000'},nonNaked:{fill:'#FFFF00',txt:'#000',stroke:'#fff'},cwp:{fill:'#0070C0',txt:'#fff',stroke:'#003a66'}};
 var RULES=[['ratawi|export pipeline','OFFSITE'],['uer','GR-UER'],['kod','BR-K101'],['e-house|substation|lv room|electrical','GR-N-UT'],['flare','BR-FLARE'],['export pump','BR-EXP'],['manifold','BR-MAN'],['new process|process, rack','BR-HP'],['pipe rack|rack','PIPE-RACK'],['process|pr1','BR-PR'],['tcf','TCF'],['stripping|recirc|d&d|instrument air','BR-S-UT'],['workshop','BR-MAB'],['fs cellar','BR-PR'],['all cpf|all locations|main road|smoking|gate|fence|metering','CPF-ALL']];
@@ -215,7 +215,7 @@ function fmt(iso){if(!iso)return'';var d=new Date(iso),n=new Date(),t=pad(d.getH
 function areaName(id){for(var i=0;i<S.areas.length;i++)if(S.areas[i].id===id)return S.areas[i].name;return'—';}
 function areaLabel(p){return p.area_id?areaName(p.area_id):(p.area_text?p.area_text+' (غير مدرجة)':'بدون منطقة');}
 function isCoord(){return S.sess&&S.sess.user.role==='coordinator'}
-function canAct(){return S.sess&&S.sess.user.role!=='viewer'}
+function canAct(){return S.sess&&['pa','coordinator'].indexOf(S.sess.user.role)>=0}
 function isSafety(){return S.sess&&S.sess.user.role==='safety'}
 function guessArea(loc,sub){var s=(loc+' '+sub).toLowerCase();for(var i=0;i<RULES.length;i++)if(new RegExp(RULES[i][0]).test(s))return RULES[i][1];return'';}
 
@@ -323,7 +323,7 @@ function renderShell(){
   var app=$('#app');app.textContent='';var u=S.sess.user;
   var tabs=[['board','اللوحة المباشرة']];
   if(S.sess.user.role==='pa'||isCoord())tabs.push(['permits','التصاريح']);
-  if(S.sess.user.role==='pa'||isSafety()||isCoord())tabs.push(['issues','مشكلات التصاريح']);
+  if(S.sess.user.role==='pa'||isSafety()||isCoord()||S.sess.user.role==='monitor')tabs.push(['issues','مشكلات التصاريح']);
   if(isCoord())tabs.push(['admin','الإدارة']);
   app.append(
     h('header',{class:'top'},h('div',{class:'brand'},h('img',{class:'brand-logo',src:'icons/taam-logo.webp',alt:'TAAM'}),h('div',{class:'partner-logos'},h('img',{class:'partner-total',src:'totalenergies.webp',alt:'TotalEnergies'}),h('img',{class:'partner-safety',src:'total-safety.webp',alt:'TotalEnergies Safety'})),h('div',null,h('h1',null,'تصاريح العمل — '+(CFG.SITE_NAME||'')),h('span',null,'PERMIT TO WORK · LIVE BOARD'))) ,
@@ -332,7 +332,7 @@ function renderShell(){
       if(t[0]==='admin')b.append(h('span',{class:'badge num',id:'badge',hidden:!S.pending},S.pending));return b;})),
     h('div',{id:'view'}));
 }
-function renderView(){var v=$('#view');if(!v)return;v.textContent='';
+function renderView(){var v=$('#view');if(!v)return;if(S.sess.user.role==='monitor'&&S.tab!=='board'&&S.tab!=='issues')S.tab='board';v.textContent='';
   if(S.tab==='board')viewBoard(v);else if(S.tab==='permits')viewPermits(v);else if(S.tab==='issues')viewIssues(v);else if(S.tab==='admin')viewAdmin(v);}
 function issueCreateForm(p){
   var cat=h('select',{class:'in'},[['equipment','معدات السلامة'],['gas','الغازات / أجهزة الكشف'],['permit','بيانات التصريح'],['worksite','موقع العمل'],['ppe','معدات الوقاية الشخصية'],['other','أخرى']].map(function(x){return h('option',{value:x[0]},x[1])}));
@@ -343,7 +343,7 @@ function issueCreateForm(p){
 }
 function viewIssues(v){
   var list=h('div',{class:'list'}),statusText={open:'مفتوحة',review:'قيد المراجعة',resolved:'تمت المعالجة'};
-  v.append(h('div',{class:'bar'},h('span',{class:'hint'},isSafety()?'بلاغات PA لجميع التصاريح':'البلاغات التي أرسلتها')));
+  v.append(h('div',{class:'bar'},h('span',{class:'hint'},(isSafety()||isCoord()||S.sess.user.role==='monitor')?'بلاغات جميع التصاريح':'البلاغات التي أرسلتها')));
   v.append(h('div',{class:'panel'},list));list.append(h('div',{class:'empty'},'جارٍ تحميل البلاغات…'));
   call('list_permit_issues').then(function(rows){list.textContent='';if(!rows||!rows.length){list.append(h('div',{class:'empty'},'لا توجد بلاغات مسجلة'));return;}
     rows.forEach(function(x){var card=h('div',{class:'pc'},h('div',{class:'r1'},h('b',null,'PTW '+x.ptw_no),h('span',{class:'tag st'},statusText[x.status]||x.status),h('span',{class:'hint'},x.category_label||x.category)),h('div',{class:'d'},x.description),h('div',{class:'m'},h('span',null,'المُبلّغ: '+(x.reporter_name||'PA')),h('span',{class:'num'},fmt(x.created_at))));
@@ -416,7 +416,7 @@ function rejectForm(p){
 }
 function cancelReq(p){call('cancel_request',{p_id:p.id}).then(function(r){closeModal();toast(r.error?'تعذر الإلغاء':'أُلغي الطلب',p.ptw_no);return refresh(false);}).catch(function(){toast('تعذر الإلغاء','');});}
 function pendingPanel(){
-  var me=S.sess.user;if(me.role==='viewer')return null;
+  var me=S.sess.user;if(me.role==='viewer'||me.role==='monitor')return null;
   var l=S.permits.filter(function(p){return p.status==='pending'&&(me.role!=='pa'||p.pa_id===me.id)}).sort(function(a,b){return String(a.requested_at).localeCompare(String(b.requested_at))});
   if(!l.length)return null;
   return h('div',{class:'panel apv'},h('h2',null,isSafety()?'طلبات تفعيل تنتظر موافقتك':'بانتظار موافقة مدير السلامة',h('span',{class:'badge num'},l.length)),
@@ -441,6 +441,13 @@ function viewBoard(v){
     h('div',{class:'tot cwp'},h('b',{class:'num'},tot.cwp),h('small',null,'CWP')),
     h('div',{class:'tot'},h('b',{class:'num'},tot.pob),h('small',null,'POB'))));
   var pp=pendingPanel();if(pp)v.append(pp);
+  if(S.sess.user.role==='monitor'){
+    var reg=h('div',{class:'panel'},h('h2',null,'سجل جميع التصاريح ('+filtered(S.permits).length+')'));
+    var reglist=h('div',{class:'list'});
+    filtered(S.permits).slice().sort(function(a,b){return String(b.ptw_no).localeCompare(String(a.ptw_no),undefined,{numeric:true});}).forEach(function(p){reglist.append(permitCard(p));});
+    if(!S.permits.length)reglist.append(h('div',{class:'empty'},'لا توجد تصاريح'));
+    reg.append(reglist);v.append(reg);
+  }
   var areaSel=h('select',{class:'in',style:'max-width:20rem;direction:ltr','aria-label':'المنطقة',onchange:function(e){S.f.area=e.target.value;renderView();}},h('option',{value:''},'كل المناطق'),S.areas.map(function(a){return h('option',{value:a.id,selected:S.f.area===a.id},a.name)}));
   v.append(h('div',{class:'filters'},
     h('div',{class:'chips'},[['','ALL']].concat(projects.map(function(p){return[p,p]})).map(function(c){return h('button',{class:'chip',type:'button','aria-pressed':String(S.f.project===c[0]),onclick:function(){S.f.project=c[0];renderView();}},c[1])}),
@@ -651,7 +658,7 @@ function monitorPermitDetails(p){
 function userForm(u){
   var ed=!!u,x=u||{};
   var nm=h('input',{class:'in',value:x.name||''}),ph=h('input',{class:'in ltr',type:'tel',value:x.phone||''}),co=h('input',{class:'in ltr',value:x.company||''}),
-    role=h('select',{class:'in'},['pa','safety','coordinator','viewer'].map(function(r){return h('option',{value:r,selected:x.role===r},ROLEAR[r])})),
+    role=h('select',{class:'in'},['pa','safety','coordinator','viewer','monitor'].map(function(r){return h('option',{value:r,selected:x.role===r},ROLEAR[r])})),
     pin=h('input',{class:'in ltr',inputmode:'numeric',maxlength:'8',placeholder:ed?'اتركه فارغاً بدون تغيير':'4-8 أرقام',autocomplete:'off'}),er=h('div',{class:'err'}),go=h('button',{class:'btn primary',type:'button'},'حفظ');
   go.addEventListener('click',function(){go.disabled=true;er.textContent='';
     call('save_user',{p_id:ed?x.id:null,p_name:nm.value,p_phone:ph.value,p_role:role.value,p_company:co.value,p_pin:pin.value||null}).then(function(r){
