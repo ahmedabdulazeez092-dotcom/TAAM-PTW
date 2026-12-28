@@ -1,13 +1,12 @@
 BEGIN;
 
--- Monitor accounts use username + PIN. Existing phone-based accounts are unchanged.
+-- Username is exclusive to monitor accounts. Existing phone accounts keep their current values.
 ALTER TABLE public.users ADD COLUMN IF NOT EXISTS username text;
 ALTER TABLE public.users ALTER COLUMN phone DROP NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS users_username_lower_uidx
   ON public.users (lower(username)) WHERE username IS NOT NULL;
 
--- Username login mirrors the existing phone login: bcrypt PIN, 12-hour session,
--- and a five-failure / ten-minute lockout. It authenticates monitor accounts only.
+-- Username + PIN login for monitor accounts only; keep the existing public.login(phone,pin) untouched.
 CREATE OR REPLACE FUNCTION public.login_by_username(p_username text, p_pin text)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -30,7 +29,7 @@ BEGIN
    WHERE phone=lock_key AND ok=false AND at > now()-interval '10 minutes';
   IF fails >= 5 THEN RETURN jsonb_build_object('error','locked'); END IF;
   SELECT * INTO u FROM public.users WHERE lower(username)=un AND role='monitor';
-  IF NOT FOUND OR u.pin_hash <> crypt(coalesce(p_pin,''),u.pin_hash) THEN
+  IF NOT FOUND OR u.pin_hash IS NULL OR u.pin_hash IS DISTINCT FROM crypt(coalesce(p_pin,''),u.pin_hash) THEN
     INSERT INTO public.login_attempts(phone,ok) VALUES(lock_key,false);
     RETURN jsonb_build_object('error','invalid');
   END IF;
@@ -44,7 +43,7 @@ BEGIN
 END
 $function$;
 
--- Coordinator-only creation/editing for monitor accounts. No placeholder phone number.
+-- Create/edit monitor users only; no dummy phone numbers are generated.
 CREATE OR REPLACE FUNCTION public.save_monitor_user(
   p_token uuid, p_id uuid, p_name text, p_username text,
   p_company text, p_pin text DEFAULT NULL::text)
@@ -86,7 +85,7 @@ BEGIN
 END
 $function$;
 
--- Preserve the existing list_users response fields and add username.
+-- Preserve the original list_users fields and append username for monitor account management.
 CREATE OR REPLACE FUNCTION public.list_users(p_token uuid)
 RETURNS jsonb
 LANGUAGE plpgsql
