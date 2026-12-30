@@ -330,7 +330,7 @@ function renderShell(){
   var tabs=[['board','اللوحة المباشرة']];
   if(S.sess.user.role==='pa'||isCoord())tabs.push(['permits','التصاريح']);
   if(S.sess.user.role==='monitor')tabs.push(['permits','جميع التصاريح']);
-  if(S.sess.user.role==='pa'||isSafety()||isCoord()||S.sess.user.role==='monitor')tabs.push(['issues','مشكلات التصاريح']);
+  if(S.sess.user.role==='pa'||isSafety()||isCoord()||S.sess.user.role==='monitor')tabs.push(['issues','مشاكل التصاريح · PTW Issues']);
   if(isCoord())tabs.push(['admin','الإدارة']);
   app.append(
     h('header',{class:'top'},h('div',{class:'brand'},h('img',{class:'brand-logo',src:'icons/taam-logo.webp',alt:'TAAM'}),h('div',{class:'partner-logos'},h('img',{class:'partner-total',src:'totalenergies.webp',alt:'TotalEnergies'}),h('img',{class:'partner-safety',src:'total-safety.webp',alt:'TotalEnergies Safety'})),h('div',null,h('h1',null,'تصاريح العمل — '+(CFG.SITE_NAME||'')),h('span',null,'PERMIT TO WORK · LIVE BOARD'))) ,
@@ -346,23 +346,53 @@ function issueCreateForm(p){
   var desc=h('textarea',{class:'in',dir:'auto',placeholder:'اشرح المشكلة التي واجهتك…'}),comment=h('textarea',{class:'in',dir:'auto',placeholder:'ملاحظات إضافية (اختياري)'}),er=h('div',{class:'err'}),go=h('button',{class:'btn primary',type:'button'},'إرسال البلاغ');
   go.addEventListener('click',function(){er.textContent='';if(desc.value.trim().length<5){er.textContent='يرجى وصف المشكلة بشكل واضح';return;}go.disabled=true;
     call('create_permit_issue',{p_permit_id:p.id,p_category:cat.value,p_description:desc.value.trim(),p_comment:comment.value.trim()}).then(function(r){if(r.error){er.textContent='تعذر تسجيل المشكلة';return;}closeModal();toast('تم إرسال البلاغ','سيظهر لدى مدير السلامة');beep();if(S.tab==='issues')viewIssues($('#view'));}).catch(function(){er.textContent='تعذر الاتصال بالخادم';}).then(function(){go.disabled=false;});});
-  modal('الإبلاغ عن مشكلة — PTW '+p.ptw_no,h('div',{style:'display:grid;gap:12px'},field('نوع المشكلة',cat),field('وصف المشكلة',desc),field('ملاحظات إضافية',comment),er,go));
+  modal('الإبلاغ عن مشكلة · PTW Issue — '+p.ptw_no,h('div',{style:'display:grid;gap:12px'},field('نوع المشكلة',cat),field('وصف المشكلة',desc),field('ملاحظات إضافية',comment),er,go));
 }
 function viewIssues(v){
   var list=h('div',{class:'list'}),statusText={open:'مفتوحة',review:'قيد المراجعة',resolved:'تمت المعالجة'};
-  v.append(h('div',{class:'bar'},h('span',{class:'hint'},(isSafety()||isCoord()||S.sess.user.role==='monitor')?'جميع بلاغات التصاريح وسجل التعليقات':'البلاغات التي أرسلتها')));
-  v.append(h('div',{class:'panel'},list));list.append(h('div',{class:'empty'},'جارٍ تحميل البلاغات…'));
-  call('list_permit_issues').then(function(rows){list.textContent='';if(!rows||!rows.length){list.append(h('div',{class:'empty'},'لا توجد بلاغات مسجلة'));return;}
-    rows.forEach(function(x){var card=h('div',{class:'pc'},h('div',{class:'r1'},h('b',null,'PTW '+x.ptw_no),h('span',{class:'tag st'},statusText[x.status]||x.status),h('span',{class:'hint'},x.category_label||x.category)),h('div',{class:'d'},x.description),h('div',{class:'m'},h('span',null,'المُبلّغ: '+(x.reporter_name||'PA')),h('span',{class:'num'},fmt(x.created_at))));
-      var thread=h('div',{style:'display:grid;gap:6px;margin-top:8px'});(x.messages||[]).forEach(function(m){thread.append(h('div',{class:'hint',style:'background:var(--surface2);padding:8px;border-radius:8px'},h('b',null,(m.author_name||'')+' · '),m.message));});
-      var reply=h('textarea',{class:'in',rows:'2',placeholder:'اكتب تعليقاً أو رداً…'}),send=h('button',{class:'btn sm',type:'button'},'إرسال تعليق');send.addEventListener('click',function(){if(!reply.value.trim())return;send.disabled=true;call('reply_permit_issue',{p_issue_id:x.id,p_message:reply.value.trim()}).then(function(r){if(r.error){toast('تعذر إرسال التعليق','');return;}viewIssues(v);}).catch(function(){toast('تعذر الاتصال','');}).then(function(){send.disabled=false;});});
-      card.append(thread,reply,send);
-      if(isSafety()||isCoord()){var st=h('select',{class:'in'},[['open','مفتوحة'],['review','قيد المراجعة'],['resolved','تمت المعالجة']].map(function(z){return h('option',{value:z[0],selected:x.status===z[0]},z[1])}));st.addEventListener('change',function(){call('set_permit_issue_status',{p_issue_id:x.id,p_status:st.value}).then(function(){viewIssues(v)}).catch(function(){toast('تعذر تحديث الحالة','')});});card.append(field('حالة المعالجة',st));}
+  var archiveMode=false,allRows=[],q=h('input',{class:'in',placeholder:'بحث برقم التصريح أو التاريخ (YYYY-MM-DD)',dir:'auto'});
+  var activeBtn=h('button',{class:'btn sm primary',type:'button'},'البلاغات اليومية النشطة');
+  var archiveBtn=h('button',{class:'btn sm',type:'button'},'الأرشيف');
+  var bar=h('div',{class:'bar'},h('span',{class:'hint'},(isSafety()||isCoord()||S.sess.user.role==='monitor')?'جميع بلاغات التصاريح وسجل التعليقات':'البلاغات التي أرسلتها'),h('span',{class:'sp'}),activeBtn,archiveBtn);
+  v.append(bar,q,h('div',{class:'panel'},list));
+  function renderRows(){
+    var term=q.value.trim().toLowerCase();
+    var rows=allRows.filter(function(x){
+      if(!!x.archived_at!==archiveMode)return false;
+      if(!term)return true;
+      return String(x.ptw_no||'').toLowerCase().includes(term)||String(x.created_at||'').slice(0,10).includes(term)||String(x.archived_at||'').slice(0,10).includes(term);
+    });
+    list.textContent='';
+    if(!rows.length){list.append(h('div',{class:'empty'},archiveMode?'لا توجد بلاغات مؤرشفة تطابق البحث':'لا توجد بلاغات نشطة تطابق البحث'));return;}
+    rows.forEach(function(x){
+      var card=h('div',{class:'pc'},h('div',{class:'r1'},h('b',null,'PTW '+x.ptw_no),h('span',{class:'tag st'},statusText[x.status]||x.status),h('span',{class:'hint'},x.category_label||x.category),archiveMode?h('span',{class:'tag st'},'مؤرشف'):null),
+        h('div',{class:'d'},x.description),
+        h('div',{class:'m'},h('span',null,'المُبلّغ: '+(x.reporter_name||'PA')),h('span',{class:'num'},fmt(x.created_at)),archiveMode&&x.archived_at?h('span',{class:'num'},'تاريخ الأرشفة: '+fmt(x.archived_at)):null));
+      var thread=h('div',{style:'display:grid;gap:6px;margin-top:8px'});
+      (x.messages||[]).forEach(function(m){thread.append(h('div',{class:'hint',style:'background:var(--surface2);padding:8px;border-radius:8px'},h('b',null,(m.author_name||'')+' · '),m.message));});
+      card.append(thread);
+      if(!archiveMode){
+        var reply=h('textarea',{class:'in',rows:'2',placeholder:'اكتب تعليقاً أو رداً…'}),send=h('button',{class:'btn sm',type:'button'},'إرسال تعليق');
+        send.addEventListener('click',function(){if(!reply.value.trim())return;send.disabled=true;call('reply_permit_issue',{p_issue_id:x.id,p_message:reply.value.trim()}).then(function(r){if(r.error){toast('تعذر إرسال التعليق','');return;}reload();}).catch(function(){toast('تعذر الاتصال','');}).then(function(){send.disabled=false;});});
+        card.append(reply,send);
+        if(isSafety()||isCoord()){
+          var st=h('select',{class:'in'},[['open','مفتوحة'],['review','قيد المراجعة'],['resolved','تمت المعالجة']].map(function(z){return h('option',{value:z[0],selected:x.status===z[0]},z[1]);}));
+          st.addEventListener('change',function(){call('set_permit_issue_status',{p_issue_id:x.id,p_status:st.value}).then(reload).catch(function(){toast('تعذر تحديث الحالة','');});});
+          card.append(field('حالة المعالجة',st));
+        }
+      }
       list.append(card);
     });
-  }).catch(function(){list.textContent='تعذر تحميل البلاغات. تأكد من تطبيق ملف SQL أولاً.';});
+  }
+  function reload(){
+    list.textContent='';list.append(h('div',{class:'empty'},'جارٍ تحميل البلاغات…'));
+    call('list_permit_issues').then(function(rows){allRows=rows||[];renderRows();}).catch(function(){list.textContent='تعذر تحميل البلاغات. تأكد من تطبيق ملف SQL أولاً.';});
+  }
+  activeBtn.addEventListener('click',function(){archiveMode=false;activeBtn.classList.add('primary');archiveBtn.classList.remove('primary');renderRows();});
+  archiveBtn.addEventListener('click',function(){archiveMode=true;archiveBtn.classList.add('primary');activeBtn.classList.remove('primary');renderRows();});
+  q.addEventListener('input',renderRows);
+  reload();
 }
-
 function pinForm(){
   var o=h('input',{class:'in ltr',type:'password',inputmode:'numeric',maxlength:'8'}),n=h('input',{class:'in ltr',type:'password',inputmode:'numeric',maxlength:'8'}),er=h('div',{class:'err'}),go=h('button',{class:'btn primary',type:'button'},'حفظ');
   go.addEventListener('click',function(){go.disabled=true;call('change_pin',{p_old:o.value,p_new:n.value}).then(function(r){if(r.error){er.textContent=r.error==='bad_pin'?'الرمز الجديد من 4 إلى 8 أرقام':'الرمز الحالي غير صحيح';return;}closeModal();toast('تم تغيير الرمز','');}).catch(function(){er.textContent='تعذر الحفظ';}).then(function(){go.disabled=false;});});
