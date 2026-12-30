@@ -31,10 +31,10 @@ button{cursor:pointer}
 /* login */
 .login-screen{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;display:block;background:#071a36;padding:0;}
 .login-hero{position:relative;width:100%;min-height:100vh;aspect-ratio:1672/941;background:#071a36 url("login-hero.webp") center center/cover no-repeat;}
-.login{position:absolute;top:35%;left:50%;transform:translateX(-50%);width:min(42vw,680px);min-width:430px;margin:0;display:grid;gap:10px;z-index:1}
+.login{position:absolute;top:29%;right:6.5%;left:auto;transform:none;width:min(32vw,500px);min-width:360px;margin:0;display:grid;gap:10px;z-index:1}
 .login h1{margin:0;text-align:center;font-size:1.45rem;color:#102b59}
 .login .sub{color:#102b59;font:600 .82rem var(--mono);letter-spacing:0;direction:ltr;text-align:center}
-.login-card{background:rgba(255,255,255,.985);border:2px solid #102b59;border-top:5px solid #d71920;border-radius:22px;box-shadow:0 16px 42px rgba(4,20,48,.28);padding:22px 28px 18px;display:grid;gap:11px}
+.login-card{background:rgba(255,255,255,.97);border:1px solid rgba(16,43,89,.22);border-top:5px solid #d71920;border-radius:22px;box-shadow:0 16px 42px rgba(4,20,48,.22);padding:24px 28px 20px;display:grid;gap:12px}
 .login-card .field{gap:3px}.login-card .field>label{color:#102b59;font-weight:700}
 .login-card .in{min-height:46px;border:1px solid #aab8cf;border-radius:10px;background:#fff}
 .login-card .btn.primary{background:#d71920;border-color:#d71920;color:#fff;min-height:48px;border-radius:10px;font-size:1rem}
@@ -59,8 +59,8 @@ textarea.in{min-height:84px;resize:vertical}
 .linkbtn{background:none;border:0;color:var(--accent);padding:4px;text-decoration:underline;justify-self:start}
 
 @media(max-width:800px){
-  .login-hero{min-height:100vh;aspect-ratio:auto;background-image:url("login-hero.webp");background-position:center center;background-size:cover;background-repeat:no-repeat;padding:24px 16px;display:flex;align-items:center;justify-content:center;}
-  .login{position:relative;top:auto;left:auto;transform:none;width:min(100%,460px);min-width:0;margin:0 auto;gap:12px}
+  .login-hero{min-height:100vh;aspect-ratio:auto;background-image:url("login-hero.webp");background-position:38% center;background-size:cover;background-repeat:no-repeat;padding:24px 16px;display:flex;align-items:center;justify-content:center;}
+  .login{position:relative;top:auto;right:auto;left:auto;transform:none;width:min(100%,460px);min-width:0;margin:0 auto;gap:12px}
   .login-brandline{display:block;text-align:center;color:#fff;font-weight:800;letter-spacing:.04em;margin-bottom:8px}
   .login h1,.login .sub{color:#fff}
   .login-card{border-radius:20px;padding:20px 18px 16px}
@@ -177,6 +177,16 @@ tr.detail td{background:var(--surface2);padding:8px 12px 12px}
   .tot:last-child{border-bottom:0}
   .row2{grid-template-columns:1fr}
 }
+
+/* TAAM safety message banner */
+.safety-marquee{position:relative;z-index:5;overflow:hidden;margin:0 0 12px;padding:10px 14px;border:1px solid rgba(15,118,110,.28);border-radius:14px;background:linear-gradient(110deg,#092f35,#0f766e 52%,#123d52);color:#fff;box-shadow:0 5px 18px rgba(5,45,48,.16)}
+.safety-marquee-track{display:flex;align-items:center;justify-content:center;gap:26px;white-space:nowrap;animation:taamSafetySlide 18s linear infinite;width:max-content;min-width:100%;margin:auto}
+.safety-marquee .safety-ar{font-weight:700;font-size:clamp(15px,2.2vw,21px);letter-spacing:.1px}
+.safety-marquee .safety-en{font:600 11px var(--mono);letter-spacing:1.2px;opacity:.78;direction:ltr}
+.safety-marquee .safety-star{color:#9ee6d9;font-size:17px}
+@keyframes taamSafetySlide{0%{transform:translateX(0)}100%{transform:translateX(-35%)}}
+@media(prefers-reduced-motion:reduce){.safety-marquee-track{animation:none;flex-wrap:wrap;white-space:normal;width:100%}}
+
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
@@ -188,6 +198,17 @@ tr.detail td{background:var(--surface2);padding:8px 12px 12px}
 <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
+<div class="safety-marquee" role="note" aria-label="السلامة لي ولك وللجميع">
+  <div class="safety-marquee-track">
+    <span class="safety-star" aria-hidden="true">✦</span>
+    <span class="safety-ar">السلامة لي ولك وللجميع</span>
+    <span class="safety-en">SAFETY FOR ME • FOR YOU • FOR ALL</span>
+    <span class="safety-star" aria-hidden="true">✦</span>
+    <span class="safety-ar">السلامة لي ولك وللجميع</span>
+    <span class="safety-en">SAFETY FOR ME • FOR YOU • FOR ALL</span>
+    <span class="safety-star" aria-hidden="true">✦</span>
+  </div>
+</div>
 <div class="wrap" id="app"></div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <script src="config.js"></script>
