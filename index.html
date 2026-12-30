@@ -29,31 +29,32 @@ button{cursor:pointer}
 .ltr{direction:ltr;text-align:start;unicode-bidi:plaintext}
 
 /* login */
-.login-screen{position:fixed;inset:0;z-index:20;overflow:hidden;display:block;background:#071a36;padding:0}
-.login-hero{position:relative;width:100%;height:100vh;height:100dvh;min-height:620px;background:#071a36 url("login-hero.webp") center center/100% 100% no-repeat}
-.login{position:absolute;top:22.8%;right:3.45%;left:auto;transform:none;width:min(38.2vw,640px);min-width:420px;margin:0;display:block;z-index:1}
-.login-brandline,.login h1,.login .sub{display:none}
-.login-card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:112px 42px 18px;display:grid;gap:11px}
-.login-card .field{gap:0}.login-card .field>label{display:none}
-.login-card .in{min-height:46px;border:0;border-radius:10px;background:transparent;padding:8px 18px;color:#102b59;font-weight:600}
+.login-screen{position:fixed;inset:0;z-index:20;overflow:hidden;display:block;background:#eaf0f8;padding:0}
+.login-hero{position:relative;width:100%;height:100vh;height:100dvh;min-height:560px;background:#eaf0f8 url("login-hero.webp") center center/100% 100% no-repeat}
+.login{position:absolute;top:25%;right:3.2%;left:auto;transform:none;width:min(35vw,540px);min-width:340px;margin:0;display:block;z-index:1}
+.login-brandline{display:none}
+.login>div:not(.login-card){text-align:center;margin:0 0 10px}
+.login h1{display:block;margin:0;color:#102b59;font-size:clamp(1.35rem,2vw,2rem);font-weight:800;line-height:1.25}
+.login .sub{display:block;margin-top:3px;color:#42536f;font-size:.78rem;font-weight:700;letter-spacing:.02em;direction:ltr}
+.login-card{background:rgba(255,255,255,.94);border:1px solid #c8d2e3;border-top:4px solid #d71920;border-radius:20px;box-shadow:0 12px 30px rgba(4,20,48,.17);padding:22px 26px 18px;display:grid;gap:10px;backdrop-filter:blur(5px)}
+.login-card .field{gap:4px}.login-card .field>label{display:block;color:#102b59;font-weight:700;font-size:.86rem}
+.login-card .in{min-height:44px;border:1px solid #aab8cf;border-radius:11px;background:#fff;padding:8px 14px;color:#102b59;font-weight:600;width:100%}
 .login-card .in::placeholder{color:#53627c;opacity:1}
-.login-card .btn.primary{background:#d71920;border:0;color:#fff;min-height:48px;border-radius:12px;font-size:1rem;font-weight:800}
+.login-card .btn.primary{background:#d71920;border:0;color:#fff;min-height:46px;border-radius:12px;font-size:1rem;font-weight:800}
 .login-card .linkbtn{color:#102b59;justify-self:center;font-weight:700;font-size:.82rem;text-decoration:none;padding:3px 4px}
 .login-card .err{color:#b3131b;text-align:center;font-size:.78rem;min-height:14px}
 @media(max-width:800px){
  .login-screen{overflow-y:auto}
- .login-hero{height:auto;min-height:100dvh;background-size:auto 54vh;background-position:top center;background-color:#eaf0f8;background-repeat:no-repeat;padding:54vh 14px 24px;display:block}
+ .login-hero{height:auto;min-height:100dvh;background-size:auto 48vh;background-position:top center;background-color:#eaf0f8;background-repeat:no-repeat;padding:48vh 14px 24px;display:block}
  .login{position:relative;top:auto;right:auto;width:min(100%,460px);min-width:0;margin:0 auto}
- .login-card{background:rgba(255,255,255,.97);border:1px solid #c8d2e3;border-top:4px solid #d71920;border-radius:18px;box-shadow:0 12px 30px rgba(4,20,48,.18);padding:18px;gap:10px}
- .login-card .field>label{display:block;color:#102b59;font-weight:700}
- .login-card .in{background:#fff;border:1px solid #aab8cf}
- .login-card .linkbtn{color:#c9151c}
+ .login>div:not(.login-card){margin-bottom:8px}
+ .login-card{padding:18px;background:rgba(255,255,255,.97);gap:9px}
 }
 @media(min-width:801px) and (max-height:700px){
- .login{top:21.5%;width:min(37vw,570px)}
- .login-card{padding-top:94px;gap:7px}
- .login-card .in{min-height:38px}
- .login-card .btn.primary{min-height:40px}
+ .login{top:20%;width:min(34vw,500px)}
+ .login-card{padding:14px 20px;gap:6px}
+ .login-card .in{min-height:36px}
+ .login-card .btn.primary{min-height:38px}
 }
 
 /* shell */
@@ -168,6 +169,7 @@ tr.detail td{background:var(--surface2);padding:8px 12px 12px}
 }
 
 /* TAAM safety message banner */
+body:has(.login-screen) .safety-marquee{display:none}
 .safety-marquee{position:relative;z-index:5;overflow:hidden;margin:0 0 12px;padding:10px 14px;border:1px solid rgba(15,118,110,.28);border-radius:14px;background:linear-gradient(110deg,#092f35,#0f766e 52%,#123d52);color:#fff;box-shadow:0 5px 18px rgba(5,45,48,.16)}
 .safety-marquee-track{display:flex;align-items:center;justify-content:center;gap:26px;white-space:nowrap;animation:taamSafetySlide 18s linear infinite;width:max-content;min-width:100%;margin:auto}
 .safety-marquee .safety-ar{font-weight:700;font-size:clamp(15px,2.2vw,21px);letter-spacing:.1px}
@@ -175,6 +177,22 @@ tr.detail td{background:var(--surface2);padding:8px 12px 12px}
 .safety-marquee .safety-star{color:#9ee6d9;font-size:17px}
 @keyframes taamSafetySlide{0%{transform:translateX(0)}100%{transform:translateX(-35%)}}
 @media(prefers-reduced-motion:reduce){.safety-marquee-track{animation:none;flex-wrap:wrap;white-space:normal;width:100%}}
+
+
+/* Unified TAAM dashboard identity — presentation only; permit/map logic unchanged */
+body{background:#eef2f7}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:10px 16px;margin:0 -14px 0;background:linear-gradient(100deg,#fff 0%,#f4f7fb 100%);border-bottom:1px solid #d8e0ea;box-shadow:0 2px 10px rgba(16,39,70,.08)}
+.brand{gap:14px}.brand-logo{width:116px;max-height:48px}.partner-logos{border-inline-start:1px solid #d8e0ea;padding-inline-start:12px}.partner-total{width:104px;height:44px}.partner-safety{width:40px;height:40px}.brand h1{color:#102b59;font-size:clamp(1.05rem,1.7vw,1.4rem);font-weight:800}.brand span{color:#56677e}
+.me{color:#18324f}.me .btn{border-color:#cbd5e1;background:#fff}
+.dashboard-banner{position:relative;isolation:isolate;overflow:hidden;min-height:116px;margin:0 -14px 14px;background:#102b59 url('dashboard-banner.webp') center 48%/cover no-repeat;border-bottom:4px solid #d71920;display:flex;align-items:center;justify-content:center;padding:14px 20px;text-align:center}
+.dashboard-banner:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,25,53,.28),rgba(7,25,53,.08) 28%,rgba(7,25,53,.48) 50%,rgba(7,25,53,.08) 75%,rgba(7,25,53,.28));z-index:-1}
+.dashboard-banner .banner-copy{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.42);font-weight:800;line-height:1.25}
+.dashboard-banner .banner-ar{font-size:clamp(1.25rem,2.6vw,2rem)}
+.dashboard-banner .banner-en{direction:ltr;font-size:clamp(.82rem,1.45vw,1.1rem);letter-spacing:.04em;margin-top:5px}
+.dashboard-banner .banner-en b{color:#ffcf36}
+.tabs{border-color:#d4deea;box-shadow:0 2px 8px rgba(16,39,70,.05)}
+.tabs button[aria-current="true"]{background:#d71920;color:#fff}
+@media(max-width:800px){.top{margin:0 -14px;padding:10px 12px}.brand{flex-wrap:wrap}.brand-logo{width:92px}.partner-total{width:78px}.partner-safety{display:none}.dashboard-banner{min-height:100px;margin-bottom:10px;padding:10px}.dashboard-banner .banner-ar{font-size:1.15rem}}
 
 </style>
 <meta name="theme-color" content="#D71920">
@@ -345,6 +363,7 @@ function renderShell(){
   app.append(
     h('header',{class:'top'},h('div',{class:'brand'},h('img',{class:'brand-logo',src:'icons/taam-logo.webp',alt:'TAAM'}),h('div',{class:'partner-logos'},h('img',{class:'partner-total',src:'totalenergies.webp',alt:'TotalEnergies'}),h('img',{class:'partner-safety',src:'total-safety.webp',alt:'TotalEnergies Safety'})),h('div',null,h('h1',null,'تصاريح العمل — '+(CFG.SITE_NAME||'')),h('span',null,'PERMIT TO WORK · LIVE BOARD'))) ,
       h('div',{class:'me'},h('span',null,u.name+' · '+ROLEAR[u.role]),h('button',{class:'btn sm',type:'button',onclick:pinForm},'تغيير PIN'),h('button',{class:'btn sm',type:'button',onclick:function(){doLogout(false)}},'خروج'))),
+    h('section',{class:'dashboard-banner',role:'img','aria-label':'TAAM safety banner'},h('div',{class:'banner-copy'},h('div',{class:'banner-ar'},'السلامة لي ولك وللجميع'),h('div',{class:'banner-en'},'SAFETY ',h('b',null,'FOR ME'), ' · ',h('b',null,'FOR YOU'), ' · ',h('b',null,'FOR ALL')))),
     h('nav',{class:'tabs'},tabs.map(function(t){var b=h('button',{type:'button','aria-current':String(S.tab===t[0]),onclick:function(){S.tab=t[0];S.sel='';renderShell();renderView();}},t[1]);
       if(t[0]==='admin')b.append(h('span',{class:'badge num',id:'badge',hidden:!S.pending},S.pending));return b;})),
     h('div',{id:'view'}));
