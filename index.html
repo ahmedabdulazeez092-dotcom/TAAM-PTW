@@ -194,6 +194,42 @@ body{background:#eef2f7}
 .tabs button[aria-current="true"]{background:#d71920;color:#fff}
 @media(max-width:800px){.top{margin:0 -14px;padding:10px 12px}.brand{flex-wrap:wrap}.brand-logo{width:92px}.partner-total{width:78px}.partner-safety{display:none}.dashboard-banner{min-height:100px;margin-bottom:10px;padding:10px}.dashboard-banner .banner-ar{font-size:1.15rem}}
 
+
+/* Dashboard redesign — layout only; preserve map image, coordinates, permit workflows and Supabase calls */
+.wrap{max-width:1580px;margin:0 auto;display:grid;grid-template-columns:218px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;align-items:start}
+.top{grid-column:1/-1;grid-row:1;min-height:76px}
+.dashboard-banner{grid-column:1/-1;grid-row:2;min-height:132px;border-radius:0 0 14px 14px;margin-bottom:14px}
+.side-nav{grid-column:1;grid-row:3;display:flex;flex-direction:column;align-self:stretch;position:sticky;top:10px;padding:8px;background:#20364b;border:0;border-radius:12px;box-shadow:0 8px 22px rgba(12,32,54,.14);overflow:visible}
+.side-nav button{width:100%;text-align:start;direction:ltr;color:#f5f8fc;border-radius:8px;padding:11px 13px;margin:2px 0;font-weight:650}
+.side-nav button[aria-current="true"]{background:#d71920;color:#fff;box-shadow:0 3px 10px rgba(215,25,32,.22)}
+#view{grid-column:2;grid-row:3;min-width:0;width:100%}
+.board-view{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:12px;align-items:start}
+.board-view>.bar,.board-view>.totals,.board-view>.status-strip,.board-view>.filters,.board-view>.panel:not(.map-panel){grid-column:1/-1}
+.board-view>.map-panel{grid-column:1;min-width:0}
+.dashboard-side-widgets{grid-column:2;display:grid;gap:12px;min-width:0}
+.totals{grid-template-columns:repeat(5,minmax(0,1fr));border-radius:14px}
+.tot{padding:15px 16px;background:linear-gradient(180deg,#fff,#f7faff)}
+.tot b{font-size:2rem;color:#122b4b}
+.tot small{font-size:.78rem;font-weight:650;color:#52657a}
+.status-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-4px}
+.status-mini{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid #d7e1ed;background:#fff;box-shadow:0 2px 8px rgba(20,42,70,.05)}
+.status-mini b{font-size:1.4rem}.status-mini span{font-size:.84rem;font-weight:650;color:#31465d}
+.status-mini.pending{border-inline-start:5px solid #1685d7}.status-mini.reactivation{border-inline-start:5px solid #d99b23}.status-mini.closed{border-inline-start:5px solid #d71920}
+.board-view .filters{background:#fff;padding:10px 12px;border:1px solid #d7e1ed;border-radius:12px}
+.board-view .panel{border-color:#d1dbe7;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(18,42,70,.06)}
+.board-view .panel>h2{background:linear-gradient(90deg,#f5f8fc,#eaf1fa);color:#102b59;font-size:1.02rem;font-weight:800}
+.board-view .map-panel .mapscroll{padding:8px;background:#fff}
+.board-view #map{min-width:680px}
+.type-content{display:flex;align-items:center;justify-content:space-evenly;gap:14px;padding:18px;min-height:170px;background:#fff}
+.type-donut{width:142px;height:142px;border-radius:50%;display:grid;place-content:center;text-align:center;position:relative;flex:0 0 auto}
+.type-donut:before{content:'';position:absolute;inset:23px;border-radius:50%;background:#fff}
+.type-donut b,.type-donut small{position:relative;z-index:1;color:#102b59}.type-donut b{font-size:1.7rem}.type-donut small{font-size:.75rem;font-weight:700}
+.type-legend{display:grid;gap:12px;font-size:.82rem;color:#233b55}.type-legend div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.type-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}.type-legend b{margin-inline-start:auto}
+.shift-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.shift-card{display:grid;gap:4px;padding:13px;border-radius:12px;text-align:center;border:1px solid #d6e1ed}.shift-card b{font-size:.9rem}.shift-card span{font:600 .9rem var(--mono);direction:ltr}.shift-card.morning{background:#e9f8e9;color:#145b2a}.shift-card.evening{background:#edf3fb;color:#173d6a}
+@media(max-width:1050px){.wrap{grid-template-columns:175px minmax(0,1fr);column-gap:10px}.board-view{grid-template-columns:1fr}.board-view>.map-panel,.dashboard-side-widgets{grid-column:1;grid-row:auto}.dashboard-side-widgets{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){body{padding-inline:8px}.wrap{display:flex;flex-direction:column;gap:8px}.top,.dashboard-banner,.side-nav,#view{width:100%;margin-inline:0}.top{order:0}.dashboard-banner{order:1;min-height:96px}.side-nav{order:2;position:static;display:flex;flex-direction:row;overflow-x:auto;white-space:nowrap}.side-nav button{width:auto;flex:0 0 auto;text-align:center;padding:8px 12px}.wrap>#view{order:3}.board-view{display:flex;flex-direction:column}.board-view>*{width:100%}.totals{grid-template-columns:repeat(2,minmax(0,1fr))}.tot:last-child{grid-column:auto}.status-strip{grid-template-columns:1fr}.dashboard-side-widgets{grid-template-columns:1fr}.type-content{justify-content:center}.shift-cards{grid-template-columns:1fr 1fr}}
+
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
@@ -364,7 +400,7 @@ function renderShell(){
     h('header',{class:'top'},h('div',{class:'brand'},h('img',{class:'brand-logo',src:'icons/taam-logo.webp',alt:'TAAM'}),h('div',{class:'partner-logos'},h('img',{class:'partner-total',src:'totalenergies.webp',alt:'TotalEnergies'}),h('img',{class:'partner-safety',src:'total-safety.webp',alt:'TotalEnergies Safety'})),h('div',null,h('h1',null,'تصاريح العمل — '+(CFG.SITE_NAME||'')),h('span',null,'PERMIT TO WORK · LIVE BOARD'))) ,
       h('div',{class:'me'},h('span',null,u.name+' · '+ROLEAR[u.role]),h('button',{class:'btn sm',type:'button',onclick:pinForm},'تغيير PIN'),h('button',{class:'btn sm',type:'button',onclick:function(){doLogout(false)}},'خروج'))),
     h('section',{class:'dashboard-banner',role:'img','aria-label':'TAAM safety banner'},h('div',{class:'banner-copy'},h('div',{class:'banner-ar'},'السلامة لي ولك وللجميع'),h('div',{class:'banner-en'},'SAFETY ',h('b',null,'FOR ME'), ' · ',h('b',null,'FOR YOU'), ' · ',h('b',null,'FOR ALL')))),
-    h('nav',{class:'tabs'},tabs.map(function(t){var b=h('button',{type:'button','aria-current':String(S.tab===t[0]),onclick:function(){S.tab=t[0];S.sel='';renderShell();renderView();}},t[1]);
+    h('nav',{class:'tabs side-nav'},tabs.map(function(t){var b=h('button',{type:'button','aria-current':String(S.tab===t[0]),onclick:function(){S.tab=t[0];S.sel='';renderShell();renderView();}},t[1]);
       if(t[0]==='admin')b.append(h('span',{class:'badge num',id:'badge',hidden:!S.pending},S.pending));return b;})),
     h('div',{id:'view'}));
 }
@@ -510,6 +546,7 @@ function viewMonitorPermits(v){
 
 /* ---------- board ---------- */
 function viewBoard(v){
+  v.classList.add('board-view');
   var act=active(),tot=sumBy(act),all=tot.naked+tot.nonNaked+tot.cwp;
   var projects=[];S.permits.forEach(function(p){if(p.project&&projects.indexOf(p.project)<0)projects.push(p.project)});projects.sort();
   v.append(h('div',{class:'bar'},h('span',{class:'pill'},h('i',{class:'dot '+S.conn,id:'dot'}),h('span',{id:'conn'},S.conn==='live'?'متصل':'جارٍ التحميل')),
@@ -523,6 +560,10 @@ function viewBoard(v){
     h('div',{class:'tot non'},h('b',{class:'num'},tot.nonNaked),h('small',null,'Non naked flame')),
     h('div',{class:'tot cwp'},h('b',{class:'num'},tot.cwp),h('small',null,'CWP')),
     h('div',{class:'tot'},h('b',{class:'num'},tot.pob),h('small',null,'POB'))));
+  v.append(h('div',{class:'status-strip'},
+    h('div',{class:'status-mini pending'},h('b',{class:'num'},S.permits.filter(function(p){return p.status==='pending'}).length),h('span',null,'Pending Approval')),
+    h('div',{class:'status-mini reactivation'},h('b',{class:'num'},S.permits.filter(function(p){return p.status==='reactivation_pending'||p.status==='reactivation_requested'}).length),h('span',null,'Reactivation Requests')),
+    h('div',{class:'status-mini closed'},h('b',{class:'num'},S.permits.filter(function(p){return p.status==='closed'||p.status==='expired'}).length),h('span',null,'Closed / Expired'))));
   var pp=pendingPanel();if(pp)v.append(pp);
   var areaSel=h('select',{class:'in',style:'max-width:20rem;direction:ltr','aria-label':'المنطقة',onchange:function(e){S.f.area=e.target.value;renderView();}},h('option',{value:''},'كل المناطق'),S.areas.map(function(a){return h('option',{value:a.id,selected:S.f.area===a.id},a.name)}));
   v.append(h('div',{class:'filters'},
@@ -561,9 +602,20 @@ function viewBoard(v){
   else if(S.sel){var ps=filtered(act.concat(S.permits.filter(function(p){return p.status==='pending'}))).filter(function(p){return p.area_id===S.sel});if(ps.length)info.append(h('b',{class:'ltr'},areaName(S.sel)),h('div',{class:'list',style:'padding:0'},ps.map(function(p){return permitCard(p)})));}
   var scroller=h('div',{class:'mapscroll'},svg);
   scroller.addEventListener('scroll',function(){S.mapScroll=scroller.scrollLeft;});
-  v.append(h('div',{class:'panel'},h('h2',null,'الخريطة',h('span',{class:'sp'}),h('span',{class:'key'},h('span',null,h('i',{class:'sw naked'}),'Naked flame'),h('span',null,h('i',{class:'sw non'}),'Non naked flame'),h('span',null,h('i',{class:'sw cwp'}),'CWP'),h('span',null,'┅ دائرة متقطعة = بانتظار الموافقة'))),scroller,info));
+  v.append(h('div',{class:'panel map-panel'},h('h2',null,'Live PTW Map',h('span',{class:'sp'}),h('span',{class:'key'},h('span',null,h('i',{class:'sw naked'}),'Naked flame'),h('span',null,h('i',{class:'sw non'}),'Non naked flame'),h('span',null,h('i',{class:'sw cwp'}),'CWP'),h('span',null,'┅ دائرة متقطعة = بانتظار الموافقة'))),scroller,info));
   if(S.mapScroll==null&&cn)S.mapScroll=Math.max(0,(cx/cn)*scale-scroller.clientWidth/2);
   scroller.scrollLeft=S.mapScroll||0;
+  var pendingCount=S.permits.filter(function(p){return p.status==='pending'}).length;
+  var reactCount=S.permits.filter(function(p){return p.status==='reactivation_pending'||p.status==='reactivation_requested'}).length;
+  var closedCount=S.permits.filter(function(p){return p.status==='closed'||p.status==='expired'}).length;
+  var typeTotal=Math.max(1,all),a1=tot.naked/typeTotal*100,a2=tot.nonNaked/typeTotal*100;
+  var typePanel=h('div',{class:'panel type-panel'},h('h2',null,'Active Permits by Type'),
+    h('div',{class:'type-content'},h('div',{class:'type-donut',style:'background:conic-gradient(#e5242a 0 '+a1+'%,#1685d7 '+a1+'% '+(a1+a2)+'%,#31a64a '+(a1+a2)+'% 100%)'},h('b',{class:'num'},all),h('small',null,'Active')),
+      h('div',{class:'type-legend'},h('div',null,h('i',{style:'background:#e5242a'}),'Hot / Naked flame ',h('b',{class:'num'},tot.naked)),h('div',null,h('i',{style:'background:#1685d7'}),'CWP ',h('b',{class:'num'},tot.cwp)),h('div',null,h('i',{style:'background:#31a64a'}),'Non naked flame ',h('b',{class:'num'},tot.nonNaked)))));
+  var shiftPanel=h('div',{class:'panel shift-panel'},h('h2',null,'Shift Status · Baghdad Time'),h('div',{class:'shift-cards'},
+    h('div',{class:'shift-card morning'},h('b',null,'☀ Morning Shift'),h('span',null,'06:00 – 18:00')),
+    h('div',{class:'shift-card evening'},h('b',null,'☾ Evening Shift'),h('span',null,'18:00 – 06:00'))));
+  v.append(h('div',{class:'dashboard-side-widgets'},typePanel,shiftPanel));
   // areas typed by PAs that are not on the map yet
   var loose={};act.forEach(function(p){if(!p.area_id&&p.area_text)(loose[p.area_text]=loose[p.area_text]||[]).push(p)});
   var lk=Object.keys(loose);
