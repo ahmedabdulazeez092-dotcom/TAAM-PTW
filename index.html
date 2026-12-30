@@ -230,6 +230,22 @@ body{background:#eef2f7}
 @media(max-width:1050px){.wrap{grid-template-columns:175px minmax(0,1fr);column-gap:10px}.board-view{grid-template-columns:1fr}.board-view>.map-panel,.dashboard-side-widgets{grid-column:1;grid-row:auto}.dashboard-side-widgets{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){body{padding-inline:8px}.wrap{display:flex;flex-direction:column;gap:8px}.top,.dashboard-banner,.side-nav,#view{width:100%;margin-inline:0}.top{order:0}.dashboard-banner{order:1;min-height:96px}.side-nav{order:2;position:static;display:flex;flex-direction:row;overflow-x:auto;white-space:nowrap}.side-nav button{width:auto;flex:0 0 auto;text-align:center;padding:8px 12px}.wrap>#view{order:3}.board-view{display:flex;flex-direction:column}.board-view>*{width:100%}.totals{grid-template-columns:repeat(2,minmax(0,1fr))}.tot:last-child{grid-column:auto}.status-strip{grid-template-columns:1fr}.dashboard-side-widgets{grid-template-columns:1fr}.type-content{justify-content:center}.shift-cards{grid-template-columns:1fr 1fr}}
 
+
+/* FINAL FIX: keep the dashboard grid left-to-right while preserving Arabic text direction */
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+#app.wrap{direction:ltr;width:calc(100% - 32px);max-width:1580px;margin:0 auto;grid-template-columns:218px minmax(0,1fr);column-gap:16px;}
+#app>.top,#app>.dashboard-banner{direction:rtl}
+#app>.side-nav{direction:rtl;grid-column:1;grid-row:3;width:100%;min-width:0;background:#20364b;color:#fff;}
+#app>.side-nav button{direction:rtl;text-align:right;width:100%;}
+#app>#view{direction:rtl;grid-column:2;grid-row:3;width:100%;min-width:0;}
+#view .board-view{direction:ltr;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);}
+#view .board-view>.map-panel{grid-column:1;grid-row:auto;direction:rtl;}
+#view .board-view>.dashboard-side-widgets{grid-column:2;grid-row:auto;direction:rtl;}
+#view .board-view>.bar,#view .board-view>.totals,#view .board-view>.status-strip,#view .board-view>.filters,#view .board-view>.panel:not(.map-panel){grid-column:1/-1;direction:rtl}
+#view .map-panel .mapscroll{width:100%;overflow:auto}
+#view .map-panel #map{width:100%;min-width:0;height:auto}
+@media(max-width:1050px){#app.wrap{grid-template-columns:180px minmax(0,1fr);column-gap:10px}#view .board-view{grid-template-columns:minmax(0,1fr)}#view .board-view>.map-panel,#view .board-view>.dashboard-side-widgets{grid-column:1;grid-row:auto}}
+@media(max-width:760px){#app.wrap{display:flex;flex-direction:column;width:calc(100% - 16px);gap:8px}#app>.top,#app>.dashboard-banner,#app>.side-nav,#app>#view{width:100%;margin-inline:0}#app>.side-nav{flex-direction:row;overflow-x:auto;white-space:nowrap}#app>.side-nav button{width:auto;flex:0 0 auto;text-align:center}#view .board-view{display:flex;flex-direction:column}#view .board-view>*{width:100%}#view .map-panel #map{min-width:680px}}
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
@@ -610,8 +626,8 @@ function viewBoard(v){
   var closedCount=S.permits.filter(function(p){return p.status==='closed'||p.status==='expired'}).length;
   var typeTotal=Math.max(1,all),a1=tot.naked/typeTotal*100,a2=tot.nonNaked/typeTotal*100;
   var typePanel=h('div',{class:'panel type-panel'},h('h2',null,'Active Permits by Type'),
-    h('div',{class:'type-content'},h('div',{class:'type-donut',style:'background:conic-gradient(#e5242a 0 '+a1+'%,#1685d7 '+a1+'% '+(a1+a2)+'%,#31a64a '+(a1+a2)+'% 100%)'},h('b',{class:'num'},all),h('small',null,'Active')),
-      h('div',{class:'type-legend'},h('div',null,h('i',{style:'background:#e5242a'}),'Hot / Naked flame ',h('b',{class:'num'},tot.naked)),h('div',null,h('i',{style:'background:#1685d7'}),'CWP ',h('b',{class:'num'},tot.cwp)),h('div',null,h('i',{style:'background:#31a64a'}),'Non naked flame ',h('b',{class:'num'},tot.nonNaked)))));
+    h('div',{class:'type-content'},h('div',{class:'type-donut',style:'background:conic-gradient(#e5242a 0 '+a1+'%,#1685d7 '+a1+'% '+(a1+a2)+'%,#FFFF00 '+(a1+a2)+'% 100%)'},h('b',{class:'num'},all),h('small',null,'Active')),
+      h('div',{class:'type-legend'},h('div',null,h('i',{style:'background:#e5242a'}),'Hot / Naked flame ',h('b',{class:'num'},tot.naked)),h('div',null,h('i',{style:'background:#1685d7'}),'CWP ',h('b',{class:'num'},tot.cwp)),h('div',null,h('i',{style:'background:#FFFF00'}),'Non naked flame ',h('b',{class:'num'},tot.nonNaked)))));
   var shiftPanel=h('div',{class:'panel shift-panel'},h('h2',null,'Shift Status · Baghdad Time'),h('div',{class:'shift-cards'},
     h('div',{class:'shift-card morning'},h('b',null,'☀ Morning Shift'),h('span',null,'06:00 – 18:00')),
     h('div',{class:'shift-card evening'},h('b',null,'☾ Evening Shift'),h('span',null,'18:00 – 06:00'))));
