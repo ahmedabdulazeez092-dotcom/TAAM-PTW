@@ -29,43 +29,32 @@ button{cursor:pointer}
 .ltr{direction:ltr;text-align:start;unicode-bidi:plaintext}
 
 /* login */
-.login-screen{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;display:block;background:#071a36;padding:0;}
-.login-hero{position:relative;width:100%;min-height:100vh;aspect-ratio:1672/941;background:#071a36 url("login-hero.webp") center center/cover no-repeat;}
-.login{position:absolute;top:29%;right:6.5%;left:auto;transform:none;width:min(32vw,500px);min-width:360px;margin:0;display:grid;gap:10px;z-index:1}
-.login h1{margin:0;text-align:center;font-size:1.45rem;color:#102b59}
-.login .sub{color:#102b59;font:600 .82rem var(--mono);letter-spacing:0;direction:ltr;text-align:center}
-.login-card{background:rgba(255,255,255,.97);border:1px solid rgba(16,43,89,.22);border-top:5px solid #d71920;border-radius:22px;box-shadow:0 16px 42px rgba(4,20,48,.22);padding:24px 28px 20px;display:grid;gap:12px}
-.login-card .field{gap:3px}.login-card .field>label{color:#102b59;font-weight:700}
-.login-card .in{min-height:46px;border:1px solid #aab8cf;border-radius:10px;background:#fff}
-.login-card .btn.primary{background:#d71920;border-color:#d71920;color:#fff;min-height:48px;border-radius:10px;font-size:1rem}
-.login-card .linkbtn{color:#c9151c;justify-self:center;font-weight:700}
-.login-brandline{display:none}
-.login h1{margin:0;font-size:1.5rem}
-.login .sub{color:var(--muted);font:500 .8rem var(--mono);letter-spacing:.06em;direction:ltr;text-align:start}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;display:grid;gap:12px}
-.field{display:grid;gap:5px}
-.field>label{font-size:.85rem;font-weight:600}
-.in{width:100%;min-height:46px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--surface)}
-textarea.in{min-height:84px;resize:vertical}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 14px;min-height:40px;font-weight:500}
-.btn:hover{border-color:var(--muted)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
-.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
-.btn.armed{background:var(--bad);border-color:var(--bad);color:#fff}
-.btn.sm{min-height:34px;padding:4px 10px;font-size:.85rem}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.err{color:var(--bad);font-size:.9rem;min-height:1.2em}
-.hint{color:var(--muted);font-size:.84rem}
-.linkbtn{background:none;border:0;color:var(--accent);padding:4px;text-decoration:underline;justify-self:start}
-
+.login-screen{position:fixed;inset:0;z-index:20;overflow:hidden;display:block;background:#071a36;padding:0}
+.login-hero{position:relative;width:100%;height:100vh;height:100dvh;min-height:620px;background:#071a36 url("login-hero.webp") center center/100% 100% no-repeat}
+.login{position:absolute;top:22.8%;right:3.45%;left:auto;transform:none;width:min(38.2vw,640px);min-width:420px;margin:0;display:block;z-index:1}
+.login-brandline,.login h1,.login .sub{display:none}
+.login-card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:112px 42px 18px;display:grid;gap:11px}
+.login-card .field{gap:0}.login-card .field>label{display:none}
+.login-card .in{min-height:46px;border:0;border-radius:10px;background:transparent;padding:8px 18px;color:#102b59;font-weight:600}
+.login-card .in::placeholder{color:#53627c;opacity:1}
+.login-card .btn.primary{background:#d71920;border:0;color:#fff;min-height:48px;border-radius:12px;font-size:1rem;font-weight:800}
+.login-card .linkbtn{color:#102b59;justify-self:center;font-weight:700;font-size:.82rem;text-decoration:none;padding:3px 4px}
+.login-card .err{color:#b3131b;text-align:center;font-size:.78rem;min-height:14px}
 @media(max-width:800px){
-  .login-hero{min-height:100vh;aspect-ratio:auto;background-image:url("login-hero.webp");background-position:38% center;background-size:cover;background-repeat:no-repeat;padding:24px 16px;display:flex;align-items:center;justify-content:center;}
-  .login{position:relative;top:auto;right:auto;left:auto;transform:none;width:min(100%,460px);min-width:0;margin:0 auto;gap:12px}
-  .login-brandline{display:block;text-align:center;color:#fff;font-weight:800;letter-spacing:.04em;margin-bottom:8px}
-  .login h1,.login .sub{color:#fff}
-  .login-card{border-radius:20px;padding:20px 18px 16px}
+ .login-screen{overflow-y:auto}
+ .login-hero{height:auto;min-height:100dvh;background-size:auto 54vh;background-position:top center;background-color:#eaf0f8;background-repeat:no-repeat;padding:54vh 14px 24px;display:block}
+ .login{position:relative;top:auto;right:auto;width:min(100%,460px);min-width:0;margin:0 auto}
+ .login-card{background:rgba(255,255,255,.97);border:1px solid #c8d2e3;border-top:4px solid #d71920;border-radius:18px;box-shadow:0 12px 30px rgba(4,20,48,.18);padding:18px;gap:10px}
+ .login-card .field>label{display:block;color:#102b59;font-weight:700}
+ .login-card .in{background:#fff;border:1px solid #aab8cf}
+ .login-card .linkbtn{color:#c9151c}
 }
-@media(min-width:801px) and (max-height:700px){.login{top:32%}.login-card{padding:12px 20px;gap:6px}.login-card .in{min-height:36px}.login-card .btn.primary{min-height:38px}}
+@media(min-width:801px) and (max-height:700px){
+ .login{top:21.5%;width:min(37vw,570px)}
+ .login-card{padding-top:94px;gap:7px}
+ .login-card .in{min-height:38px}
+ .login-card .btn.primary{min-height:40px}
+}
 
 /* shell */
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0 10px}
@@ -290,8 +279,8 @@ function startApp(){
 /* ---------- login screen ---------- */
 function renderLogin(msg){
   var app=$('#app');app.textContent='';var mode='phone';
-  var identity=h('input',{class:'in ltr',id:'identity',type:'tel',inputmode:'tel',autocomplete:'username',placeholder:'07xx xxx xxxx'});
-  var pin=h('input',{class:'in ltr',id:'pin',type:'password',inputmode:'numeric',autocomplete:'current-password',placeholder:'• • • • • •',maxlength:'8'});
+  var identity=h('input',{class:'in ltr',id:'identity',type:'tel',inputmode:'tel',autocomplete:'username',placeholder:'رقم الهاتف أو اسم المستخدم'});
+  var pin=h('input',{class:'in ltr',id:'pin',type:'password',inputmode:'numeric',autocomplete:'current-password',placeholder:'كلمة المرور / PIN',maxlength:'8'});
   var er=h('div',{class:'err',role:'alert'},msg||''),go=h('button',{class:'btn primary',type:'submit'},'دخول');
   var switcher=h('button',{type:'button',class:'linkbtn'},'الدخول للمراقبين باسم المستخدم');
   function setMode(next){mode=next;identity.value='';pin.value='';identity.type=mode==='phone'?'tel':'text';identity.inputMode=mode==='phone'?'tel':'text';identity.placeholder=mode==='phone'?'07xx xxx xxxx':'مثال: project.manager';identity.autocomplete=mode==='phone'?'tel':'username';var label=identity.parentNode&&identity.parentNode.querySelector('label');if(label)label.textContent=mode==='phone'?'رقم الهاتف':'اسم المستخدم';switcher.textContent=mode==='phone'?'الدخول للمراقبين باسم المستخدم':'العودة لتسجيل الدخول برقم الهاتف';request.style.display=mode==='phone'?'':'none';}
