@@ -1,0 +1,1 @@
+TAAM PTW dashboard layout correction. Upload index.html, dashboard-banner.webp, and login-hero.webp to the repository root. Keep map.webp, config.js, and all existing backend files unchanged. This update changes layout direction only; it does not alter permit data or Supabase logic.
