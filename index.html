@@ -303,6 +303,15 @@ body{background:#f3f6fa;color:#17324f}
   .login-hero-features{grid-template-columns:1fr 1fr}
 }
 
+
+/* Desktop: pin login card to the right side, clear of the PA worker.
+   Mobile keeps the centered responsive layout below. */
+@media(min-width:761px){
+  .login-hero-screen{direction:ltr}
+  .login-hero-panel{direction:rtl;justify-content:flex-end;align-items:center;padding-right:clamp(28px,5vw,90px);padding-left:24px}
+  .login-form-wrap{margin-left:0;margin-right:0}
+}
+
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
