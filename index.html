@@ -241,6 +241,21 @@ body{background:#f3f6fa;color:#17324f}
 #view .donut-hole b,#view .donut-hole span{color:#16803c!important}
 .tag.st.active,#view .tag.st.active{background:#16803c!important;color:#fff!important;border-color:#16803c!important}
 
+
+/* Final dashboard KPI and status color corrections */
+#view .dashboard-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:transparent;border:0;box-shadow:none;overflow:visible}
+#view .dashboard-kpis .tot{border:1px solid #d5e0eb;border-radius:12px;background:#fff;box-shadow:inset 0 -4px 0 #cbd5e1;padding:13px 14px}
+#view .dashboard-kpis .kpi-active{background:#e7f7e9;box-shadow:inset 0 -4px 0 #16803c;border-color:#b9e2c0}
+#view .dashboard-kpis .kpi-pending{background:#eaf3ff;box-shadow:inset 0 -4px 0 #2878c7;border-color:#c5dcf4}
+#view .dashboard-kpis .kpi-reactivation{background:#fff4df;box-shadow:inset 0 -4px 0 #d58a16;border-color:#f0d9a7}
+#view .dashboard-kpis .kpi-closed{background:#fff0ef;box-shadow:inset 0 -4px 0 #d64545;border-color:#f0c4c2}
+#view .dashboard-kpis .kpi-pob{background:#edf3fa;box-shadow:inset 0 -4px 0 #597a9f;border-color:#cbd8e6}
+#view .tag.st.active{background:#16803c!important;color:#fff!important;border:1px solid #16803c!important}
+#view .tag.cwp{background:#dceeff!important;color:#07559a!important;border-color:#7db8ee!important}
+#view .hse-ticker .ticker-track{font-weight:700}
+@media(max-width:900px){#view .dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#view .dashboard-kpis{grid-template-columns:1fr 1fr}}
+
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
@@ -446,7 +461,7 @@ function renderShell(){
     h('header',{class:'top'},h('div',{class:'brand'},h('div',{class:'taam-wordmark',role:'img','aria-label':'TAAM Engineering'},h('strong',null,'TAAM'),h('span',null,'ENGINEERING')),h('div',{class:'system-title'},h('h1',null,'TAAM Digital PTW System'),h('span',null,'Permit to Work Management')),h('img',{class:'partner-total',src:'totalenergies.webp',alt:'TotalEnergies'})),
       h('div',{class:'me'},h('span',null,u.name+' · '+ROLEAR[u.role]),h('span',{class:'notif-wrap'},h('button',{class:'notif-btn',type:'button','aria-label':'الإشعارات',title:'الإشعارات',onclick:openNotifications},'♢'),h('span',{class:'notif-count num',id:'notifCount',hidden:!S.unreadNotifications},S.unreadNotifications>99?'99+':S.unreadNotifications)),h('button',{class:'btn sm',type:'button',onclick:pinForm},'تغيير PIN'),h('button',{class:'btn sm',type:'button',onclick:function(){doLogout(false)}},'خروج'))),
     h('section',{class:'golden-banner','aria-label':'FOLLOW TOTALENERGIES 12 GOLDEN RULES'},h('span',null,'FOLLOW TOTALENERGIES'),h('strong',null,'12 GOLDEN RULES')),
-    h('div',{class:'hse-ticker','role':'note','aria-label':'HSE message'},h('span',{class:'ticker-label'},'HSE MESSAGE'),h('div',{class:'ticker-window'},h('div',{class:'ticker-track'},h('span',null,'السلامة لي ولك وللجميع · Follow PTW requirements, use correct PPE, and keep the work area safe and clean.'),h('span',{'aria-hidden':'true'},'السلامة لي ولك وللجميع · Follow PTW requirements, use correct PPE, and keep the work area safe and clean.')))),
+    h('div',{class:'hse-ticker','role':'note','aria-label':'السلامة لي ولك وللجميع · For me · For you · For all'},h('span',{class:'ticker-label'},'HSE MESSAGE'),h('div',{class:'ticker-window'},h('div',{class:'ticker-track'},h('span',null,'السلامة لي ولك وللجميع · For me · For you · For all'),h('span',{'aria-hidden':'true'},'السلامة لي ولك وللجميع · For me · For you · For all')))),
     h('nav',{class:'tabs'},tabs.map(function(t){var b=h('button',{type:'button','aria-current':String(S.tab===t[0]),onclick:function(){S.tab=t[0];S.sel='';renderShell();renderView();}},t[1]);
       if(t[0]==='admin')b.append(h('span',{class:'badge num',id:'badge',hidden:!S.pending},S.pending));return b;})),
     h('div',{id:'view'}));
@@ -577,12 +592,15 @@ function viewBoard(v){
     h('button',{class:'btn sm',type:'button',onclick:function(){S.sound=!S.sound;ls('ptw.sound',S.sound?'1':'0');if(S.sound)beep();renderView();}},'الصوت: '+(S.sound?'مفعّل':'مغلق')),
     h('button',{class:'btn sm',type:'button',onclick:copySummary},'نسخ الملخص'),
     isCoord()?h('button',{class:'btn sm',type:'button',onclick:function(){S.editMap=!S.editMap;renderView();}},S.editMap?'إنهاء تعديل الخريطة':'تعديل مواضع الخريطة'):null));
-  v.append(h('div',{class:'totals'},
-    h('div',{class:'tot'},h('b',{class:'num'},all),h('small',null,'Total active PTW')),
-    h('div',{class:'tot naked'},h('b',{class:'num'},tot.naked),h('small',null,'Naked flame')),
-    h('div',{class:'tot non'},h('b',{class:'num'},tot.nonNaked),h('small',null,'Non naked flame')),
-    h('div',{class:'tot cwp'},h('b',{class:'num'},tot.cwp),h('small',null,'CWP')),
-    h('div',{class:'tot'},h('b',{class:'num'},tot.pob),h('small',null,'POB'))));
+  var pendingCount=S.permits.filter(function(p){return p.status==='pending'}).length;
+  var closedCount=S.permits.filter(function(p){return p.status==='closed'}).length;
+  var reactivationCount=0; // No dedicated reactivation-request field is exposed by the current data model.
+  v.append(h('div',{class:'totals dashboard-kpis'},
+    h('div',{class:'tot kpi-active'},h('b',{class:'num'},act.length),h('small',null,'Active Permits')),
+    h('div',{class:'tot kpi-pending'},h('b',{class:'num'},pendingCount),h('small',null,'Pending Approval')),
+    h('div',{class:'tot kpi-reactivation'},h('b',{class:'num'},reactivationCount),h('small',null,'Reactivation Requests')),
+    h('div',{class:'tot kpi-closed'},h('b',{class:'num'},closedCount),h('small',null,'Expired / Closed (Shift)')),
+    h('div',{class:'tot kpi-pob'},h('b',{class:'num'},tot.pob),h('small',null,'POB on Site'))));
   var pp=pendingPanel();if(pp)v.append(pp);
   var areaSel=h('select',{class:'in',style:'max-width:20rem;direction:ltr','aria-label':'المنطقة',onchange:function(e){S.f.area=e.target.value;renderView();}},h('option',{value:''},'كل المناطق'),S.areas.map(function(a){return h('option',{value:a.id,selected:S.f.area===a.id},a.name)}));
   v.append(h('div',{class:'filters'},
