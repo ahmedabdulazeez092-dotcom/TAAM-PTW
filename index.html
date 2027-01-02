@@ -256,6 +256,26 @@ body{background:#f3f6fa;color:#17324f}
 @media(max-width:900px){#view .dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#view .dashboard-kpis{grid-template-columns:1fr 1fr}}
 
+
+/* Full TAAM PTW login hero restored; dashboard styles remain unchanged */
+.login-hero-screen{min-height:calc(100vh - 0px);width:100%;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#dce9f8 url('login-hero.webp') center center/cover no-repeat;color:#071b3d;padding:12px 3vw 0}
+.login-hero-top{position:relative;z-index:2;display:grid;grid-template-columns:230px 1fr 230px;align-items:center;gap:18px;text-align:center}
+.login-brand-taam{font-size:clamp(30px,4vw,58px);font-weight:900;color:#e32124;line-height:.85;text-align:left}
+.login-brand-taam small{display:block;font-size:.42em;color:#0c1b36}
+.login-brand-total{font-size:clamp(22px,3vw,40px);font-weight:900;color:#e32124;text-align:right}
+.login-hero-heading h1{font-size:clamp(30px,4.4vw,64px);font-weight:950;margin:0;color:#071b3d}
+.login-hero-heading p{font-size:clamp(16px,2vw,30px);font-weight:800;margin:3px 0}
+.login-hero-panel{position:relative;z-index:3;display:flex;justify-content:flex-end;align-items:center;flex:1;padding:28px 1vw}
+.login-form-wrap{width:min(360px,92vw);background:rgba(255,255,255,.96);border:2px solid #d71920;border-radius:16px;padding:20px;box-shadow:0 12px 35px rgba(4,22,48,.2);text-align:center}
+.login-form-wrap h2{margin:0 0 3px;font-size:1.35rem}.login-form-wrap>small{display:block;margin-bottom:14px;color:#52647a;font-size:.65rem;letter-spacing:.05em}
+.login-form-wrap .card{padding:0;border:0;box-shadow:none;background:transparent;text-align:right}
+.login-form-wrap .in{background:#fff;border-color:#b8c4d1;min-height:42px}.login-form-wrap .btn.primary{background:#d71920;border-color:#d71920;color:#fff}
+.login-hero-features{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,48px);min-height:76px;background:rgba(255,255,255,.9);font-size:clamp(13px,1.7vw,23px);font-weight:850}
+.login-hero-features i{height:38px;border-left:3px solid #d71920}
+.login-hero-safety{position:relative;z-index:2;margin:0 -3.2vw;padding:12px 3vw 16px;text-align:center;background:#061c42;color:#fff;border-top:5px solid #e32124;display:grid;gap:2px}
+.login-hero-safety strong{font-size:clamp(24px,3vw,42px)}.login-hero-safety span{font-size:clamp(14px,1.7vw,24px);font-weight:800}
+@media(max-width:760px){.login-hero-screen{min-height:100vh;padding:10px 12px 0}.login-hero-top{grid-template-columns:1fr 1fr;gap:8px}.login-hero-heading{grid-column:1/-1;grid-row:2}.login-brand-taam{font-size:30px}.login-brand-total{font-size:22px}.login-hero-panel{justify-content:center;padding:24px 0}.login-hero-features{flex-wrap:wrap;gap:10px;padding:12px}.login-hero-features i{display:none}}
+
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
@@ -409,9 +429,33 @@ function renderLogin(msg){
       S.sess=r;ls('ptw.sess',JSON.stringify(r));startApp();
     }).catch(function(){er.textContent='تعذر الاتصال بالخادم';}).then(function(){go.disabled=false;});}},
     field('رقم الهاتف',ph),field('الرمز السري PIN',pin),er,go,
+    h('button',{type:'button',class:'linkbtn',onclick:monitorLoginForm},'دخول المراقبين فقط'),
     h('button',{type:'button',class:'linkbtn',onclick:requestForm},'ليس لديك حساب؟ اطلب حساب PA'));
-  app.append(h('div',{class:'login'},h('div',null,h('h1',null,'لوحة تصاريح العمل — '+(CFG.SITE_NAME||'')),h('div',{class:'sub'},'PERMIT TO WORK · LIVE BOARD')),form));
+  app.append(h('main',{class:'login-hero-screen'},
+    h('header',{class:'login-hero-top'},
+      h('div',{class:'login-brand-taam'},'TAAM',h('small',null,'Engineering')),
+      h('div',{class:'login-hero-heading'},h('h1',null,'نظام تصاريح العمل'),h('p',null,'Permit to Work Management System')),
+      h('div',{class:'login-brand-total'},'TotalEnergies')),
+    h('section',{class:'login-hero-panel'},
+      h('div',{class:'login-form-wrap'},h('h2',null,'تسجيل الدخول'),h('small',null,'SECURE ACCESS · PERMIT TO WORK'),form)),
+    h('footer',{class:'login-hero-features'},
+      h('span',null,'✓  Safe Work'),h('i'),h('span',null,'▤  Permit Control'),h('i'),h('span',null,'⌖  Site Tracking'),h('i'),h('span',null,'↗  HSE Compliance')),
+    h('div',{class:'login-hero-safety'},h('strong',null,'السلامة لي ولك وللجميع'),h('span',null,'SAFETY FOR ME · FOR YOU · FOR ALL'))
+  ));
   if(!CFG.SUPABASE_URL||/YOUR-PROJECT/.test(CFG.SUPABASE_URL))er.textContent='لم يتم ضبط config.js بعد (رابط Supabase والمفتاح).';
+}
+function monitorLoginForm(){
+  var ph=h('input',{class:'in ltr',type:'tel',inputmode:'tel',autocomplete:'username',placeholder:'07xx xxx xxxx'});
+  var pin=h('input',{class:'in ltr',type:'password',inputmode:'numeric',autocomplete:'current-password',placeholder:'• • • • • •',maxlength:'8'});
+  var er=h('div',{class:'err'}),go=h('button',{class:'btn primary',type:'button'},'دخول المراقبين');
+  go.addEventListener('click',function(){er.textContent='';go.disabled=true;
+    rpc('login',{p_phone:ph.value,p_pin:pin.value}).then(function(r){
+      if(r.error){er.textContent={invalid:'رقم الهاتف أو الرمز غير صحيح',locked:'تم قفل الدخول 10 دقائق بعد محاولات خاطئة كثيرة',pending:'طلبك قيد المراجعة'}[r.error]||'تعذر الدخول';return;}
+      if(!r.user||r.user.role!=='monitor'){er.textContent='هذا الحساب غير مخصص للمراقبين. استخدم دخول المستخدمين العادي.';return;}
+      closeModal();S.sess=r;ls('ptw.sess',JSON.stringify(r));startApp();
+    }).catch(function(){er.textContent='تعذر الاتصال بالخادم';}).then(function(){go.disabled=false;});
+  });
+  modal('دخول المراقبين فقط',h('div',{class:'card',style:'border:0;padding:0;box-shadow:none'},field('رقم الهاتف',ph),field('الرمز السري PIN',pin),er,go));
 }
 function requestForm(){
   var nm=h('input',{class:'in'}),ph=h('input',{class:'in ltr',type:'tel',inputmode:'tel'}),co=h('input',{class:'in ltr',placeholder:'Company'}),pn=h('input',{class:'in ltr',type:'password',inputmode:'numeric',maxlength:'8'}),er=h('div',{class:'err'});
