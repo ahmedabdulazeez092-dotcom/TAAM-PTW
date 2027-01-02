@@ -29,37 +29,28 @@ button{cursor:pointer}
 .ltr{direction:ltr;text-align:start;unicode-bidi:plaintext}
 
 /* login */
-.login-screen{position:fixed;inset:0;z-index:20;overflow:hidden;display:block;background:#eaf0f8;padding:0}
-.login-hero{position:relative;width:100%;height:100vh;height:100dvh;min-height:560px;background:#eaf0f8 url("login-hero.webp") center center/100% 100% no-repeat}
-.login{position:absolute;top:25%;right:3.2%;left:auto;transform:none;width:min(35vw,540px);min-width:340px;margin:0;display:block;z-index:1}
-.login-brandline{display:none}
-.login>div:not(.login-card){text-align:center;margin:0 0 10px}
-.login h1{display:block;margin:0;color:#102b59;font-size:clamp(1.35rem,2vw,2rem);font-weight:800;line-height:1.25}
-.login .sub{display:block;margin-top:3px;color:#42536f;font-size:.78rem;font-weight:700;letter-spacing:.02em;direction:ltr}
-.login-card{background:rgba(255,255,255,.94);border:1px solid #c8d2e3;border-top:4px solid #d71920;border-radius:20px;box-shadow:0 12px 30px rgba(4,20,48,.17);padding:22px 26px 18px;display:grid;gap:10px;backdrop-filter:blur(5px)}
-.login-card .field{gap:4px}.login-card .field>label{display:block;color:#102b59;font-weight:700;font-size:.86rem}
-.login-card .in{min-height:44px;border:1px solid #aab8cf;border-radius:11px;background:#fff;padding:8px 14px;color:#102b59;font-weight:600;width:100%}
-.login-card .in::placeholder{color:#53627c;opacity:1}
-.login-card .btn.primary{background:#d71920;border:0;color:#fff;min-height:46px;border-radius:12px;font-size:1rem;font-weight:800}
-.login-card .linkbtn{color:#102b59;justify-self:center;font-weight:700;font-size:.82rem;text-decoration:none;padding:3px 4px}
-.login-card .err{color:#b3131b;text-align:center;font-size:.78rem;min-height:14px}
-@media(max-width:800px){
- .login-screen{overflow-y:auto}
- .login-hero{height:auto;min-height:100dvh;background-size:auto 48vh;background-position:top center;background-color:#eaf0f8;background-repeat:no-repeat;padding:48vh 14px 24px;display:block}
- .login{position:relative;top:auto;right:auto;width:min(100%,460px);min-width:0;margin:0 auto}
- .login>div:not(.login-card){margin-bottom:8px}
- .login-card{padding:18px;background:rgba(255,255,255,.97);gap:9px}
-}
-@media(min-width:801px) and (max-height:700px){
- .login{top:20%;width:min(34vw,500px)}
- .login-card{padding:14px 20px;gap:6px}
- .login-card .in{min-height:36px}
- .login-card .btn.primary{min-height:38px}
-}
+.login{max-width:420px;margin:8vh auto 0;display:grid;gap:14px}
+.login h1{margin:0;font-size:1.5rem}
+.login .sub{color:var(--muted);font:500 .8rem var(--mono);letter-spacing:.06em;direction:ltr;text-align:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;display:grid;gap:12px}
+.field{display:grid;gap:5px}
+.field>label{font-size:.85rem;font-weight:600}
+.in{width:100%;min-height:46px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--surface)}
+textarea.in{min-height:84px;resize:vertical}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 14px;min-height:40px;font-weight:500}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
+.btn.armed{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em}
+.hint{color:var(--muted);font-size:.84rem}
+.linkbtn{background:none;border:0;color:var(--accent);padding:4px;text-decoration:underline;justify-self:start}
 
 /* shell */
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0 10px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-logo{display:block;width:100px;height:auto;max-height:42px;object-fit:contain;flex:0 0 auto}.partner-logos{display:flex;align-items:center;gap:8px;flex:0 0 auto}.partner-total{display:block;width:92px;height:42px;object-fit:contain}.partner-safety{display:block;width:42px;height:42px;object-fit:contain}.brand h1{margin:0;font-size:1.25rem;line-height:1.25}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-logo{display:block;width:100px;height:auto;max-height:42px;object-fit:contain;flex:0 0 auto}.brand h1{margin:0;font-size:1.25rem;line-height:1.25}
 .brand span{display:block;font:500 .75rem var(--mono);color:var(--muted);letter-spacing:.06em;direction:ltr;text-align:start}
 .me{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
 .tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:14px;overflow-x:auto}
@@ -168,94 +159,53 @@ tr.detail td{background:var(--surface2);padding:8px 12px 12px}
   .row2{grid-template-columns:1fr}
 }
 
-/* TAAM safety message banner */
-body:has(.login-screen) .safety-marquee{display:none}
-.safety-marquee{position:relative;z-index:5;overflow:hidden;margin:0 0 12px;padding:10px 14px;border:1px solid rgba(15,118,110,.28);border-radius:14px;background:linear-gradient(110deg,#092f35,#0f766e 52%,#123d52);color:#fff;box-shadow:0 5px 18px rgba(5,45,48,.16)}
-.safety-marquee-track{display:flex;align-items:center;justify-content:center;gap:26px;white-space:nowrap;animation:taamSafetySlide 18s linear infinite;width:max-content;min-width:100%;margin:auto}
-.safety-marquee .safety-ar{font-weight:700;font-size:clamp(15px,2.2vw,21px);letter-spacing:.1px}
-.safety-marquee .safety-en{font:600 11px var(--mono);letter-spacing:1.2px;opacity:.78;direction:ltr}
-.safety-marquee .safety-star{color:#9ee6d9;font-size:17px}
-@keyframes taamSafetySlide{0%{transform:translateX(0)}100%{transform:translateX(-35%)}}
-@media(prefers-reduced-motion:reduce){.safety-marquee-track{animation:none;flex-wrap:wrap;white-space:normal;width:100%}}
+/* TAAM dashboard visual refresh — presentation only; PTW/API logic remains unchanged */
+:root{--accent:#e87919;--accent-soft:#fff0df;--line:#d6e0ea;--bg:#f3f6fa;--surface2:#edf3f9}
+body{background:#f3f6fa;color:#17324f}
+#app.wrap{max-width:1680px;width:calc(100% - 24px)}
+#app .top{background:#fff;border:1px solid #dbe4ed;border-radius:12px;padding:10px 16px;margin:10px 0 8px;gap:12px}
+#app .brand{width:100%;gap:22px;justify-content:flex-start}
+.taam-wordmark{display:flex;flex-direction:column;align-items:center;line-height:.9;color:#ed7818;min-width:150px;font-family:Arial,sans-serif}
+.taam-wordmark strong{font-size:2.35rem;font-weight:900;letter-spacing:.02em}
+.taam-wordmark span{font-size:.88rem;font-weight:800;letter-spacing:.03em;margin-top:5px;color:#ed7818}
+.system-title{border-inline-start:2px solid #dce4ec;padding-inline-start:20px}
+.system-title h1{font-size:1.5rem;color:#132d4b;margin:0;font-weight:850}
+.system-title>span{font-size:.9rem;color:#52677d;letter-spacing:0}
+.partner-total{width:180px;height:62px;object-fit:contain;margin-inline-start:auto}
+.golden-banner{min-height:82px;border-radius:12px;margin:0 0 12px;background:linear-gradient(105deg,#fff0d9,#f9e5c5 52%,#fff4e4);border:1px solid #efd1a7;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:12px;text-align:center;color:#183452}
+.golden-banner span{font-size:clamp(1.1rem,2vw,1.7rem);font-weight:750;letter-spacing:.03em}
+.golden-banner strong{font-size:clamp(1.25rem,2.4vw,2rem);font-weight:900;color:#d96d17;letter-spacing:.02em}
+#app .tabs{background:#eaf0f6;border:1px solid #d7e1eb;border-radius:11px;padding:5px;gap:5px}
+#app .tabs button{color:#25425f}
+#app .tabs button[aria-current="true"]{background:#e87919;color:white}
+#view .totals{border:0;background:transparent;box-shadow:none;gap:10px;overflow:visible}
+#view .tot{border:1px solid #d9e4ef;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(26,55,83,.05);padding:14px}
+#view .tot b{color:#173653}
+#view .tot.naked{background:#fff0ed;box-shadow:inset 0 -4px 0 #e43b35}
+#view .tot.non{background:#fff6df;box-shadow:inset 0 -4px 0 #e9b52d}
+#view .tot.cwp{background:#eaf3ff;box-shadow:inset 0 -4px 0 #287bd2}
+#view .board-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.95fr);gap:12px;align-items:start}
+#view .board-grid .panel{border:1px solid #d6e1ec;border-radius:13px;overflow:hidden;box-shadow:0 2px 9px rgba(26,55,83,.05);background:#fff}
+#view .board-grid .panel>h2{background:#eaf1f9;color:#183653;padding:12px 14px}
+#view .map-panel .mapscroll{background:#fff}
+#view .map-panel #map{min-width:680px}
+.dashboard-side-widgets{display:grid;gap:12px}
+.type-summary{display:flex;align-items:center;justify-content:space-evenly;gap:12px;padding:18px 12px;flex-wrap:wrap}
+.type-donut{width:154px;height:154px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.donut-hole{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#173653}
+.donut-hole b{font-size:1.7rem}.donut-hole span{font-size:.82rem;font-weight:700}
+.type-legend{display:grid;gap:12px;font-size:.88rem;color:#263f59}
+.type-legend .sw{width:12px;height:12px;margin-inline-end:7px}
+.type-legend b{margin-inline-start:5px}
+.shift-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.shift-card{background:#edf5ff;border:1px solid #d4e3f5;border-radius:11px;padding:14px 8px;text-align:center;display:grid;gap:5px;color:#1d4267}
+.shift-card:first-child{background:#edf9e9;border-color:#d5ebc9;color:#28613a}
+.shift-card b{font-size:.95rem}.shift-card span{font-family:var(--mono);font-size:.83rem}
+#view .panel{border-color:#d6e1ec}
+#view .tag.st.active{background:#16803c!important;color:#fff!important;border-color:#16803c!important}
+@media(max-width:980px){#view .board-grid{grid-template-columns:1fr}.dashboard-side-widgets{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){#app.wrap{width:calc(100% - 12px)}#app .brand{flex-wrap:wrap;justify-content:center}.taam-wordmark{min-width:110px}.taam-wordmark strong{font-size:1.8rem}.system-title{padding-inline-start:10px}.system-title h1{font-size:1.05rem}.partner-total{width:110px;height:42px}.golden-banner{min-height:70px}.dashboard-side-widgets{grid-template-columns:1fr}.shift-cards{grid-template-columns:1fr 1fr}#view .totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-
-/* Unified TAAM dashboard identity — presentation only; permit/map logic unchanged */
-body{background:#eef2f7}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:10px 16px;margin:0 -14px 0;background:linear-gradient(100deg,#fff 0%,#f4f7fb 100%);border-bottom:1px solid #d8e0ea;box-shadow:0 2px 10px rgba(16,39,70,.08)}
-.brand{gap:14px}.brand-logo{width:116px;max-height:48px}.partner-logos{border-inline-start:1px solid #d8e0ea;padding-inline-start:12px}.partner-total{width:104px;height:44px}.partner-safety{width:40px;height:40px}.brand h1{color:#102b59;font-size:clamp(1.05rem,1.7vw,1.4rem);font-weight:800}.brand span{color:#56677e}
-.me{color:#18324f}.me .btn{border-color:#cbd5e1;background:#fff}
-
-.notif-wrap{position:relative;display:inline-flex;align-items:center}
-.notif-btn{position:relative;min-width:42px;height:38px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#102b59;font-size:1.15rem;display:inline-grid;place-items:center}
-.notif-count{position:absolute;top:-7px;inset-inline-end:-7px;min-width:19px;height:19px;padding:0 4px;border-radius:99px;background:#d71920;color:#fff;border:2px solid #fff;font:700 10px/15px var(--mono);text-align:center}
-.notif-list{display:grid;gap:8px;max-height:62vh;overflow:auto}
-.notif-item{width:100%;text-align:right;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px;display:grid;gap:4px}
-.notif-item.unread{border-inline-start:4px solid var(--new);background:var(--accent-soft)}
-.notif-item small{color:var(--muted)}
-.notif-actions{display:flex;justify-content:flex-end}
-
-.dashboard-banner{position:relative;isolation:isolate;overflow:hidden;min-height:116px;margin:0 -14px 14px;background:#102b59 url('dashboard-banner.webp') center 48%/cover no-repeat;border-bottom:4px solid #d71920;display:flex;align-items:center;justify-content:center;padding:14px 20px;text-align:center}
-.dashboard-banner:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,25,53,.28),rgba(7,25,53,.08) 28%,rgba(7,25,53,.48) 50%,rgba(7,25,53,.08) 75%,rgba(7,25,53,.28));z-index:-1}
-.dashboard-banner .banner-copy{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.42);font-weight:800;line-height:1.25}
-.dashboard-banner .banner-ar{font-size:clamp(1.25rem,2.6vw,2rem)}
-.dashboard-banner .banner-en{direction:ltr;font-size:clamp(.82rem,1.45vw,1.1rem);letter-spacing:.04em;margin-top:5px}
-.dashboard-banner .banner-en b{color:#ffcf36}
-.tabs{border-color:#d4deea;box-shadow:0 2px 8px rgba(16,39,70,.05)}
-.tabs button[aria-current="true"]{background:#d71920;color:#fff}
-@media(max-width:800px){.top{margin:0 -14px;padding:10px 12px}.brand{flex-wrap:wrap}.brand-logo{width:92px}.partner-total{width:78px}.partner-safety{display:none}.dashboard-banner{min-height:100px;margin-bottom:10px;padding:10px}.dashboard-banner .banner-ar{font-size:1.15rem}}
-
-
-/* Dashboard redesign — layout only; preserve map image, coordinates, permit workflows and Supabase calls */
-.wrap{max-width:1580px;margin:0 auto;display:grid;grid-template-columns:218px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;align-items:start}
-.top{grid-column:1/-1;grid-row:1;min-height:76px}
-.dashboard-banner{grid-column:1/-1;grid-row:2;min-height:132px;border-radius:0 0 14px 14px;margin-bottom:14px}
-.side-nav{grid-column:1;grid-row:3;display:flex;flex-direction:column;align-self:stretch;position:sticky;top:10px;padding:8px;background:#20364b;border:0;border-radius:12px;box-shadow:0 8px 22px rgba(12,32,54,.14);overflow:visible}
-.side-nav button{width:100%;text-align:start;direction:ltr;color:#f5f8fc;border-radius:8px;padding:11px 13px;margin:2px 0;font-weight:650}
-.side-nav button[aria-current="true"]{background:#d71920;color:#fff;box-shadow:0 3px 10px rgba(215,25,32,.22)}
-#view{grid-column:2;grid-row:3;min-width:0;width:100%}
-.board-view{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:12px;align-items:start}
-.board-view>.bar,.board-view>.totals,.board-view>.status-strip,.board-view>.filters,.board-view>.panel:not(.map-panel){grid-column:1/-1}
-.board-view>.map-panel{grid-column:1;min-width:0}
-.dashboard-side-widgets{grid-column:2;display:grid;gap:12px;min-width:0}
-.totals{grid-template-columns:repeat(5,minmax(0,1fr));border-radius:14px}
-.tot{padding:15px 16px;background:linear-gradient(180deg,#fff,#f7faff)}
-.tot b{font-size:2rem;color:#122b4b}
-.tot small{font-size:.78rem;font-weight:650;color:#52657a}
-.status-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-4px}
-.status-mini{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid #d7e1ed;background:#fff;box-shadow:0 2px 8px rgba(20,42,70,.05)}
-.status-mini b{font-size:1.4rem}.status-mini span{font-size:.84rem;font-weight:650;color:#31465d}
-.status-mini.pending{border-inline-start:5px solid #1685d7}.status-mini.reactivation{border-inline-start:5px solid #d99b23}.status-mini.closed{border-inline-start:5px solid #d71920}
-.board-view .filters{background:#fff;padding:10px 12px;border:1px solid #d7e1ed;border-radius:12px}
-.board-view .panel{border-color:#d1dbe7;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(18,42,70,.06)}
-.board-view .panel>h2{background:linear-gradient(90deg,#f5f8fc,#eaf1fa);color:#102b59;font-size:1.02rem;font-weight:800}
-.board-view .map-panel .mapscroll{padding:8px;background:#fff}
-.board-view #map{min-width:680px}
-.type-content{display:flex;align-items:center;justify-content:space-evenly;gap:14px;padding:18px;min-height:170px;background:#fff}
-.type-donut{width:142px;height:142px;border-radius:50%;display:grid;place-content:center;text-align:center;position:relative;flex:0 0 auto}
-.type-donut:before{content:'';position:absolute;inset:23px;border-radius:50%;background:#fff}
-.type-donut b,.type-donut small{position:relative;z-index:1;color:#102b59}.type-donut b{font-size:1.7rem}.type-donut small{font-size:.75rem;font-weight:700}
-.type-legend{display:grid;gap:12px;font-size:.82rem;color:#233b55}.type-legend div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.type-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}.type-legend b{margin-inline-start:auto}
-.shift-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
-.shift-card{display:grid;gap:4px;padding:13px;border-radius:12px;text-align:center;border:1px solid #d6e1ed}.shift-card b{font-size:.9rem}.shift-card span{font:600 .9rem var(--mono);direction:ltr}.shift-card.morning{background:#e9f8e9;color:#145b2a}.shift-card.evening{background:#edf3fb;color:#173d6a}
-@media(max-width:1050px){.wrap{grid-template-columns:175px minmax(0,1fr);column-gap:10px}.board-view{grid-template-columns:1fr}.board-view>.map-panel,.dashboard-side-widgets{grid-column:1;grid-row:auto}.dashboard-side-widgets{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){body{padding-inline:8px}.wrap{display:flex;flex-direction:column;gap:8px}.top,.dashboard-banner,.side-nav,#view{width:100%;margin-inline:0}.top{order:0}.dashboard-banner{order:1;min-height:96px}.side-nav{order:2;position:static;display:flex;flex-direction:row;overflow-x:auto;white-space:nowrap}.side-nav button{width:auto;flex:0 0 auto;text-align:center;padding:8px 12px}.wrap>#view{order:3}.board-view{display:flex;flex-direction:column}.board-view>*{width:100%}.totals{grid-template-columns:repeat(2,minmax(0,1fr))}.tot:last-child{grid-column:auto}.status-strip{grid-template-columns:1fr}.dashboard-side-widgets{grid-template-columns:1fr}.type-content{justify-content:center}.shift-cards{grid-template-columns:1fr 1fr}}
-
-
-/* FINAL FIX: keep the dashboard grid left-to-right while preserving Arabic text direction */
-html,body{width:100%;min-height:100%;overflow-x:hidden}
-#app.wrap{direction:ltr;width:calc(100% - 32px);max-width:1580px;margin:0 auto;grid-template-columns:218px minmax(0,1fr);column-gap:16px;}
-#app>.top,#app>.dashboard-banner{direction:rtl}
-#app>.side-nav{direction:rtl;grid-column:1;grid-row:3;width:100%;min-width:0;background:#20364b;color:#fff;}
-#app>.side-nav button{direction:rtl;text-align:right;width:100%;}
-#app>#view{direction:rtl;grid-column:2;grid-row:3;width:100%;min-width:0;}
-#view .board-view{direction:ltr;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);}
-#view .board-view>.map-panel{grid-column:1;grid-row:auto;direction:rtl;}
-#view .board-view>.dashboard-side-widgets{grid-column:2;grid-row:auto;direction:rtl;}
-#view .board-view>.bar,#view .board-view>.totals,#view .board-view>.status-strip,#view .board-view>.filters,#view .board-view>.panel:not(.map-panel){grid-column:1/-1;direction:rtl}
-#view .map-panel .mapscroll{width:100%;overflow:auto}
-#view .map-panel #map{width:100%;min-width:0;height:auto}
-@media(max-width:1050px){#app.wrap{grid-template-columns:180px minmax(0,1fr);column-gap:10px}#view .board-view{grid-template-columns:minmax(0,1fr)}#view .board-view>.map-panel,#view .board-view>.dashboard-side-widgets{grid-column:1;grid-row:auto}}
-@media(max-width:760px){#app.wrap{display:flex;flex-direction:column;width:calc(100% - 16px);gap:8px}#app>.top,#app>.dashboard-banner,#app>.side-nav,#app>#view{width:100%;margin-inline:0}#app>.side-nav{flex-direction:row;overflow-x:auto;white-space:nowrap}#app>.side-nav button{width:auto;flex:0 0 auto;text-align:center}#view .board-view{display:flex;flex-direction:column}#view .board-view>*{width:100%}#view .map-panel #map{min-width:680px}}
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
@@ -267,17 +217,6 @@ html,body{width:100%;min-height:100%;overflow-x:hidden}
 <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
-<div class="safety-marquee" role="note" aria-label="السلامة لي ولك وللجميع">
-  <div class="safety-marquee-track">
-    <span class="safety-star" aria-hidden="true">✦</span>
-    <span class="safety-ar">السلامة لي ولك وللجميع</span>
-    <span class="safety-en">SAFETY FOR ME • FOR YOU • FOR ALL</span>
-    <span class="safety-star" aria-hidden="true">✦</span>
-    <span class="safety-ar">السلامة لي ولك وللجميع</span>
-    <span class="safety-en">SAFETY FOR ME • FOR YOU • FOR ALL</span>
-    <span class="safety-star" aria-hidden="true">✦</span>
-  </div>
-</div>
 <div class="wrap" id="app"></div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <script src="config.js"></script>
@@ -287,13 +226,13 @@ html,body{width:100%;min-height:100%;overflow-x:hidden}
 var CFG=window.PTW_CONFIG||{};
 var TYPES=[{k:'naked',cls:'naked',en:'Naked flame',ar:'لهب مكشوف'},{k:'nonNaked',cls:'non',en:'Non naked flame',ar:'بدون لهب مكشوف'},{k:'cwp',cls:'cwp',en:'CWP',ar:'عمل بارد'}];
 var TNAME={naked:'Naked flame',nonNaked:'Non naked flame',cwp:'CWP'};
-var ROLEAR={pa:'PA',coordinator:'مكتب الـ PTW',safety:'HSE Manager',viewer:'مشاهدة فقط',monitor:'Management Monitor'};
+var ROLEAR={pa:'PA',coordinator:'مكتب الـ PTW',safety:'مدير السلامة',viewer:'مشاهدة فقط'};
 var MAPW=1623,MAPH=917,R=24;
 var COL={naked:{fill:'#FF0000',txt:'#fff',stroke:'#7a0000'},nonNaked:{fill:'#FFFF00',txt:'#000',stroke:'#fff'},cwp:{fill:'#0070C0',txt:'#fff',stroke:'#003a66'}};
 var RULES=[['ratawi|export pipeline','OFFSITE'],['uer','GR-UER'],['kod','BR-K101'],['e-house|substation|lv room|electrical','GR-N-UT'],['flare','BR-FLARE'],['export pump','BR-EXP'],['manifold','BR-MAN'],['new process|process, rack','BR-HP'],['pipe rack|rack','PIPE-RACK'],['process|pr1','BR-PR'],['tcf','TCF'],['stripping|recirc|d&d|instrument air','BR-S-UT'],['workshop','BR-MAB'],['fs cellar','BR-PR'],['all cpf|all locations|main road|smoking|gate|fence|metering','CPF-ALL']];
 
 var S={sess:null,areas:[],permits:[],users:[],tab:'board',sub:'users',f:{project:'',area:'',type:''},sel:'',expanded:{},editMap:false,drag:false,
-  lastSig:'',seen:null,fresh:{},conn:'',sound:true,pending:0,busy:false,lastSeenTs:0,issueSeen:null,notifications:[],unreadNotifications:0,notifPoll:null};
+  lastSig:'',seen:null,fresh:{},conn:'',sound:true,pending:0,busy:false,lastSeenTs:0};
 var $=function(s){return document.querySelector(s)};
 function h(tag,props){var e=document.createElement(tag),kids=[].slice.call(arguments,2),k,v;props=props||{};
   for(k in props){v=props[k];if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v);}
@@ -305,7 +244,7 @@ function fmt(iso){if(!iso)return'';var d=new Date(iso),n=new Date(),t=pad(d.getH
 function areaName(id){for(var i=0;i<S.areas.length;i++)if(S.areas[i].id===id)return S.areas[i].name;return'—';}
 function areaLabel(p){return p.area_id?areaName(p.area_id):(p.area_text?p.area_text+' (غير مدرجة)':'بدون منطقة');}
 function isCoord(){return S.sess&&S.sess.user.role==='coordinator'}
-function canAct(){return S.sess&&S.sess.user.role!=='viewer'&&S.sess.user.role!=='monitor'}
+function canAct(){return S.sess&&S.sess.user.role!=='viewer'}
 function isSafety(){return S.sess&&S.sess.user.role==='safety'}
 function guessArea(loc,sub){var s=(loc+' '+sub).toLowerCase();for(var i=0;i<RULES.length;i++)if(new RegExp(RULES[i][0]).test(s))return RULES[i][1];return'';}
 
@@ -319,56 +258,6 @@ function rpc(fn,args){
       return j;});});
 }
 function call(fn,args){args=args||{};if(S.sess)args.p_token=S.sess.token;return rpc(fn,args);}
-
-function loadNotifications(){
-  if(!S.sess)return Promise.resolve();
-  return call('ptw_list_notifications',{p_limit:50}).then(function(r){
-    var data=r&&r.items?r:{items:[],unread_count:0};
-    S.notifications=Array.isArray(data.items)?data.items:[];
-    S.unreadNotifications=Number(data.unread_count)||0;
-    var b=$('#notifCount');
-    if(b){b.hidden=!S.unreadNotifications;b.textContent=S.unreadNotifications>99?'99+':String(S.unreadNotifications);}
-  }).catch(function(e){console.warn('TAAM notifications unavailable:',e.message);});
-}
-function notificationTime(v){try{return v?fmt(v):'';}catch(e){return'';}}
-function openNotifications(){
-  var list=h('div',{class:'notif-list'},h('div',{class:'empty'},'جارٍ تحميل الإشعارات…'));
-  var actions=h('div',{class:'notif-actions'});
-  var all=h('button',{class:'btn sm',type:'button'},'تحديد الكل كمقروء');
-  all.addEventListener('click',function(){
-    all.disabled=true;
-    call('ptw_mark_all_notifications_read').then(function(){return loadNotifications();}).then(draw).catch(function(){toast('تعذر تحديث الإشعارات','');}).then(function(){all.disabled=false;});
-  });
-  actions.append(all);
-  function draw(){
-    list.textContent='';
-    if(!S.notifications.length){list.append(h('div',{class:'empty'},'لا توجد إشعارات حالياً'));return;}
-    S.notifications.forEach(function(n){
-      var b=h('button',{type:'button',class:'notif-item'+(!n.read_at?' unread':'')},
-        h('b',null,n.title||'إشعار من TAAM PTW'),
-        h('span',null,n.body||''),
-        h('small',null,notificationTime(n.created_at)+(n.ptw_no?' · PTW '+n.ptw_no:'')));
-      b.addEventListener('click',function(){
-        call('ptw_mark_notification_read',{p_notification_id:n.id}).catch(function(){});
-        closeModal();
-        if(n.permit_id){
-          S.tab=S.sess.user.role==='monitor'?'permits':'permits';
-          renderShell();renderView();
-          var found=S.permits.some(function(p){return p.id===n.permit_id;});
-          if(found)permitModal(n.permit_id);else toast('التصريح غير ظاهر حالياً','قد تكون صلاحية العرض أو حالة التصريح تغيّرت.');
-        }else if(n.issue_id){
-          S.tab='issues';renderShell();renderView();
-          toast(n.title||'إشعار بلاغ',n.ptw_no?'PTW '+n.ptw_no:'افتح البلاغ لمراجعة التفاصيل');
-        }
-        loadNotifications();
-      });
-      list.append(b);
-    });
-  }
-  modal('الإشعارات · Notifications',h('div',{style:'display:grid;gap:10px'},actions,list));
-  loadNotifications().then(draw);
-}
-
 
 /* ---------- toasts & sound ---------- */
 var actx=null;
@@ -397,37 +286,29 @@ function armBtn(label,armedLabel,fn,cls){var b=h('button',{type:'button',class:'
 function doLogout(expired){
   var tk=S.sess&&S.sess.token;S.sess=null;ls('ptw.sess',null);S.permits=[];S.seen=null;S.lastSig='';
   if(tk&&!expired)rpc('logout',{p_token:tk}).catch(function(){});
-  closeModal();clearInterval(S.poll);clearInterval(S.poll2);clearInterval(S.notifPoll);renderLogin(expired?'انتهت الجلسة، سجّل الدخول من جديد.':'');
+  closeModal();clearInterval(S.poll);clearInterval(S.poll2);renderLogin(expired?'انتهت الجلسة، سجّل الدخول من جديد.':'');
 }
 function startApp(){
   S.tab='board';renderShell();refresh(true);
   clearInterval(S.poll);S.poll=setInterval(function(){if(!document.hidden)refresh(false);},6000);
   clearInterval(S.poll2);if(isCoord()){loadUsers();S.poll2=setInterval(function(){if(!document.hidden)loadUsers();},30000);}
-  loadNotifications();
-  clearInterval(S.notifPoll);S.notifPoll=setInterval(function(){if(!document.hidden&&S.sess)loadNotifications();},20000);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden&&S.sess){refresh(false);loadNotifications();}});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&S.sess)refresh(false);});
 }
 
 /* ---------- login screen ---------- */
 function renderLogin(msg){
-  var app=$('#app');app.textContent='';var mode='phone';
-  var identity=h('input',{class:'in ltr',id:'identity',type:'tel',inputmode:'tel',autocomplete:'username',placeholder:'رقم الهاتف أو اسم المستخدم'});
-  var pin=h('input',{class:'in ltr',id:'pin',type:'password',inputmode:'numeric',autocomplete:'current-password',placeholder:'كلمة المرور / PIN',maxlength:'8'});
+  var app=$('#app');app.textContent='';
+  var ph=h('input',{class:'in ltr',id:'ph',type:'tel',inputmode:'tel',autocomplete:'username',placeholder:'07xx xxx xxxx'});
+  var pin=h('input',{class:'in ltr',id:'pin',type:'password',inputmode:'numeric',autocomplete:'current-password',placeholder:'• • • • • •',maxlength:'8'});
   var er=h('div',{class:'err',role:'alert'},msg||''),go=h('button',{class:'btn primary',type:'submit'},'دخول');
-  var switcher=h('button',{type:'button',class:'linkbtn'},'الدخول للمراقبين باسم المستخدم');
-  function setMode(next){mode=next;identity.value='';pin.value='';identity.type=mode==='phone'?'tel':'text';identity.inputMode=mode==='phone'?'tel':'text';identity.placeholder=mode==='phone'?'07xx xxx xxxx':'مثال: project.manager';identity.autocomplete=mode==='phone'?'tel':'username';var label=identity.parentNode&&identity.parentNode.querySelector('label');if(label)label.textContent=mode==='phone'?'رقم الهاتف':'اسم المستخدم';switcher.textContent=mode==='phone'?'الدخول للمراقبين باسم المستخدم':'العودة لتسجيل الدخول برقم الهاتف';request.style.display=mode==='phone'?'':'none';}
-  var request=h('button',{type:'button',class:'linkbtn',onclick:requestForm},'ليس لديك حساب؟ اطلب حساب PA');
-  switcher.addEventListener('click',function(){setMode(mode==='phone'?'monitor':'phone');er.textContent='';});
-  var identityField=field('رقم الهاتف',identity);
-  var form=h('form',{class:'login-card',onsubmit:function(e){e.preventDefault();er.textContent='';go.disabled=true;
-    var fn=mode==='phone'?'login':'login_by_username';
-    var args=mode==='phone'?{p_phone:identity.value,p_pin:pin.value}:{p_username:identity.value,p_pin:pin.value};
-    rpc(fn,args).then(function(r){
-      if(r.error){er.textContent={invalid:mode==='phone'?'رقم الهاتف أو اسم المستخدم أو الرمز غير صحيح':'اسم المستخدم أو الرمز غير صحيح',locked:'تم قفل الدخول 10 دقائق بعد محاولات خاطئة كثيرة',pending:'طلبك قيد المراجعة من مكتب الـ PTW'}[r.error]||'تعذر الدخول';return;}
+  var form=h('form',{class:'card',onsubmit:function(e){e.preventDefault();er.textContent='';go.disabled=true;
+    rpc('login',{p_phone:ph.value,p_pin:pin.value}).then(function(r){
+      if(r.error){er.textContent={invalid:'رقم الهاتف أو الرمز غير صحيح',locked:'تم قفل الدخول 10 دقائق بعد محاولات خاطئة كثيرة',pending:'طلبك قيد المراجعة من مكتب الـ PTW'}[r.error]||'تعذر الدخول';return;}
       S.sess=r;ls('ptw.sess',JSON.stringify(r));startApp();
     }).catch(function(){er.textContent='تعذر الاتصال بالخادم';}).then(function(){go.disabled=false;});}},
-    identityField,field('الرمز السري PIN',pin),er,go,switcher,request);
-  app.append(h('div',{class:'login-screen'},h('section',{class:'login-hero'},h('div',{class:'login'},h('div',{class:'login-brandline'},'TAAM ENGINEERING  |  TOTALENERGIES'),h('div',null,h('h1',null,'تسجيل الدخول'),h('div',{class:'sub'},'SECURE ACCESS · PERMIT TO WORK')),form))));
+    field('رقم الهاتف',ph),field('الرمز السري PIN',pin),er,go,
+    h('button',{type:'button',class:'linkbtn',onclick:requestForm},'ليس لديك حساب؟ اطلب حساب PA'));
+  app.append(h('div',{class:'login'},h('div',null,h('h1',null,'لوحة تصاريح العمل — '+(CFG.SITE_NAME||'')),h('div',{class:'sub'},'PERMIT TO WORK · LIVE BOARD')),form));
   if(!CFG.SUPABASE_URL||/YOUR-PROJECT/.test(CFG.SUPABASE_URL))er.textContent='لم يتم ضبط config.js بعد (رابط Supabase والمفتاح).';
 }
 function requestForm(){
@@ -458,7 +339,6 @@ function refresh(first){
       else if(p.status==='closed'&&was==='active')toast('تم إغلاق: '+p.ptw_no,areaLabel(p));
     });}
     S.seen=next;S.permits=b.permits;
-    if(isSafety())call('list_permit_issues').then(function(rows){var open=(rows||[]).filter(function(x){return x.status!=='resolved'});var ids=open.map(function(x){return x.id}).join('|');if(S.issueSeen!==null&&ids!==S.issueSeen&&open.length){toast('بلاغ مشكلة جديد','PTW '+open[0].ptw_no+' · '+(open[0].reporter_name||'PA'),true);beep();}S.issueSeen=ids;}).catch(function(){});
     var sig=JSON.stringify([b.areas,b.permits]);
     setConn('live','متصل');if(isSafety()){var np=b.permits.filter(function(p){return p.status==='pending'}).length;document.title=(np?'('+np+') ':'')+'TAAM · PTW Board';}
     if(sig!==S.lastSig||first){S.lastSig=sig;renderView();}
@@ -471,71 +351,17 @@ function renderShell(){
   var app=$('#app');app.textContent='';var u=S.sess.user;
   var tabs=[['board','اللوحة المباشرة']];
   if(S.sess.user.role==='pa'||isCoord())tabs.push(['permits','التصاريح']);
-  if(S.sess.user.role==='monitor')tabs.push(['permits','جميع التصاريح']);
-  if(S.sess.user.role==='pa'||isSafety()||isCoord()||S.sess.user.role==='monitor')tabs.push(['issues','مشاكل التصاريح · PTW Issues']);
   if(isCoord())tabs.push(['admin','الإدارة']);
   app.append(
-    h('header',{class:'top'},h('div',{class:'brand'},h('img',{class:'brand-logo',src:'icons/taam-logo.webp',alt:'TAAM'}),h('div',{class:'partner-logos'},h('img',{class:'partner-total',src:'totalenergies.webp',alt:'TotalEnergies'}),h('img',{class:'partner-safety',src:'total-safety.webp',alt:'TotalEnergies Safety'})),h('div',null,h('h1',null,'تصاريح العمل — '+(CFG.SITE_NAME||'')),h('span',null,'PERMIT TO WORK · LIVE BOARD'))) ,
-      h('div',{class:'me'},h('span',null,u.name+' · '+ROLEAR[u.role]),h('span',{class:'notif-wrap'},h('button',{class:'notif-btn',type:'button','aria-label':'الإشعارات',title:'الإشعارات',onclick:openNotifications},'♢'),h('span',{class:'notif-count num',id:'notifCount',hidden:!S.unreadNotifications},S.unreadNotifications>99?'99+':S.unreadNotifications)),h('button',{class:'btn sm',type:'button',onclick:pinForm},'تغيير PIN'),h('button',{class:'btn sm',type:'button',onclick:function(){doLogout(false)}},'خروج'))),
-    h('section',{class:'dashboard-banner',role:'img','aria-label':'TAAM safety banner'},h('div',{class:'banner-copy'},h('div',{class:'banner-ar'},'السلامة لي ولك وللجميع'),h('div',{class:'banner-en'},'SAFETY ',h('b',null,'FOR ME'), ' · ',h('b',null,'FOR YOU'), ' · ',h('b',null,'FOR ALL')))),
-    h('nav',{class:'tabs side-nav'},tabs.map(function(t){var b=h('button',{type:'button','aria-current':String(S.tab===t[0]),onclick:function(){S.tab=t[0];S.sel='';renderShell();renderView();}},t[1]);
+    h('header',{class:'top'},h('div',{class:'brand'},h('div',{class:'taam-wordmark',role:'img','aria-label':'TAAM Engineering'},h('strong',null,'TAAM'),h('span',null,'ENGINEERING')),h('div',{class:'system-title'},h('h1',null,'TAAM Digital PTW System'),h('span',null,'Permit to Work Management')),h('img',{class:'partner-total',src:'totalenergies.webp',alt:'TotalEnergies'})),
+      h('div',{class:'me'},h('span',null,u.name+' · '+ROLEAR[u.role]),h('button',{class:'btn sm',type:'button',onclick:pinForm},'تغيير PIN'),h('button',{class:'btn sm',type:'button',onclick:function(){doLogout(false)}},'خروج'))),
+    h('section',{class:'golden-banner','aria-label':'FOLLOW TOTALENERGIES 12 GOLDEN RULES'},h('span',null,'FOLLOW TOTALENERGIES'),h('strong',null,'12 GOLDEN RULES')),
+    h('nav',{class:'tabs'},tabs.map(function(t){var b=h('button',{type:'button','aria-current':String(S.tab===t[0]),onclick:function(){S.tab=t[0];S.sel='';renderShell();renderView();}},t[1]);
       if(t[0]==='admin')b.append(h('span',{class:'badge num',id:'badge',hidden:!S.pending},S.pending));return b;})),
     h('div',{id:'view'}));
 }
 function renderView(){var v=$('#view');if(!v)return;v.textContent='';
-  if(S.tab==='board')viewBoard(v);else if(S.tab==='permits'){if(S.sess.user.role==='monitor')viewMonitorPermits(v);else viewPermits(v);}else if(S.tab==='issues')viewIssues(v);else if(S.tab==='admin')viewAdmin(v);}
-function issueCreateForm(p){
-  var cat=h('select',{class:'in'},[['equipment','معدات السلامة'],['gas','الغازات / أجهزة الكشف'],['permit','بيانات التصريح'],['worksite','موقع العمل'],['ppe','معدات الوقاية الشخصية'],['other','أخرى']].map(function(x){return h('option',{value:x[0]},x[1])}));
-  var desc=h('textarea',{class:'in',dir:'auto',placeholder:'اشرح المشكلة التي واجهتك…'}),comment=h('textarea',{class:'in',dir:'auto',placeholder:'ملاحظات إضافية (اختياري)'}),er=h('div',{class:'err'}),go=h('button',{class:'btn primary',type:'button'},'إرسال البلاغ');
-  go.addEventListener('click',function(){er.textContent='';if(desc.value.trim().length<5){er.textContent='يرجى وصف المشكلة بشكل واضح';return;}go.disabled=true;
-    call('create_permit_issue',{p_permit_id:p.id,p_category:cat.value,p_description:desc.value.trim(),p_comment:comment.value.trim()}).then(function(r){if(r.error){er.textContent='تعذر تسجيل المشكلة';return;}closeModal();toast('تم إرسال البلاغ','سيظهر لدى مدير السلامة');beep();if(S.tab==='issues')viewIssues($('#view'));}).catch(function(){er.textContent='تعذر الاتصال بالخادم';}).then(function(){go.disabled=false;});});
-  modal('الإبلاغ عن مشكلة · PTW Issue — '+p.ptw_no,h('div',{style:'display:grid;gap:12px'},field('نوع المشكلة',cat),field('وصف المشكلة',desc),field('ملاحظات إضافية',comment),er,go));
-}
-function viewIssues(v){
-  var list=h('div',{class:'list'}),statusText={open:'مفتوحة',review:'قيد المراجعة',resolved:'تمت المعالجة'};
-  var archiveMode=false,allRows=[],q=h('input',{class:'in',placeholder:'بحث برقم التصريح أو التاريخ (YYYY-MM-DD)',dir:'auto'});
-  var activeBtn=h('button',{class:'btn sm primary',type:'button'},'البلاغات اليومية النشطة');
-  var archiveBtn=h('button',{class:'btn sm',type:'button'},'الأرشيف');
-  var bar=h('div',{class:'bar'},h('span',{class:'hint'},(isSafety()||isCoord()||S.sess.user.role==='monitor')?'جميع بلاغات التصاريح وسجل التعليقات':'البلاغات التي أرسلتها'),h('span',{class:'sp'}),activeBtn,archiveBtn);
-  v.append(bar,q,h('div',{class:'panel'},list));
-  function renderRows(){
-    var term=q.value.trim().toLowerCase();
-    var rows=allRows.filter(function(x){
-      if(!!x.archived_at!==archiveMode)return false;
-      if(!term)return true;
-      return String(x.ptw_no||'').toLowerCase().includes(term)||String(x.created_at||'').slice(0,10).includes(term)||String(x.archived_at||'').slice(0,10).includes(term);
-    });
-    list.textContent='';
-    if(!rows.length){list.append(h('div',{class:'empty'},archiveMode?'لا توجد بلاغات مؤرشفة تطابق البحث':'لا توجد بلاغات نشطة تطابق البحث'));return;}
-    rows.forEach(function(x){
-      var card=h('div',{class:'pc'},h('div',{class:'r1'},h('b',null,'PTW '+x.ptw_no),h('span',{class:'tag st'},statusText[x.status]||x.status),h('span',{class:'hint'},x.category_label||x.category),archiveMode?h('span',{class:'tag st'},'مؤرشف'):null),
-        h('div',{class:'d'},x.description),
-        h('div',{class:'m'},h('span',null,'المُبلّغ: '+(x.reporter_name||'PA')),h('span',{class:'num'},fmt(x.created_at)),archiveMode&&x.archived_at?h('span',{class:'num'},'تاريخ الأرشفة: '+fmt(x.archived_at)):null));
-      var thread=h('div',{style:'display:grid;gap:6px;margin-top:8px'});
-      (x.messages||[]).forEach(function(m){thread.append(h('div',{class:'hint',style:'background:var(--surface2);padding:8px;border-radius:8px'},h('b',null,(m.author_name||'')+' · '),m.message));});
-      card.append(thread);
-      if(!archiveMode){
-        var reply=h('textarea',{class:'in',rows:'2',placeholder:'اكتب تعليقاً أو رداً…'}),send=h('button',{class:'btn sm',type:'button'},'إرسال تعليق');
-        send.addEventListener('click',function(){if(!reply.value.trim())return;send.disabled=true;call('reply_permit_issue',{p_issue_id:x.id,p_message:reply.value.trim()}).then(function(r){if(r.error){toast('تعذر إرسال التعليق','');return;}reload();}).catch(function(){toast('تعذر الاتصال','');}).then(function(){send.disabled=false;});});
-        card.append(reply,send);
-        if(isSafety()||isCoord()){
-          var st=h('select',{class:'in'},[['open','مفتوحة'],['review','قيد المراجعة'],['resolved','تمت المعالجة']].map(function(z){return h('option',{value:z[0],selected:x.status===z[0]},z[1]);}));
-          st.addEventListener('change',function(){call('set_permit_issue_status',{p_issue_id:x.id,p_status:st.value}).then(reload).catch(function(){toast('تعذر تحديث الحالة','');});});
-          card.append(field('حالة المعالجة',st));
-        }
-      }
-      list.append(card);
-    });
-  }
-  function reload(){
-    list.textContent='';list.append(h('div',{class:'empty'},'جارٍ تحميل البلاغات…'));
-    call('list_permit_issues').then(function(rows){allRows=rows||[];renderRows();}).catch(function(){list.textContent='تعذر تحميل البلاغات. تأكد من تطبيق ملف SQL أولاً.';});
-  }
-  activeBtn.addEventListener('click',function(){archiveMode=false;activeBtn.classList.add('primary');archiveBtn.classList.remove('primary');renderRows();});
-  archiveBtn.addEventListener('click',function(){archiveMode=true;archiveBtn.classList.add('primary');activeBtn.classList.remove('primary');renderRows();});
-  q.addEventListener('input',renderRows);
-  reload();
-}
+  if(S.tab==='board')viewBoard(v);else if(S.tab==='permits')viewPermits(v);else if(S.tab==='admin')viewAdmin(v);}
 function pinForm(){
   var o=h('input',{class:'in ltr',type:'password',inputmode:'numeric',maxlength:'8'}),n=h('input',{class:'in ltr',type:'password',inputmode:'numeric',maxlength:'8'}),er=h('div',{class:'err'}),go=h('button',{class:'btn primary',type:'button'},'حفظ');
   go.addEventListener('click',function(){go.disabled=true;call('change_pin',{p_old:o.value,p_new:n.value}).then(function(r){if(r.error){er.textContent=r.error==='bad_pin'?'الرمز الجديد من 4 إلى 8 أرقام':'الرمز الحالي غير صحيح';return;}closeModal();toast('تم تغيير الرمز','');}).catch(function(){er.textContent='تعذر الحفظ';}).then(function(){go.disabled=false;});});
@@ -568,15 +394,7 @@ function permitModal(id){
   row('طُلب التفعيل',p.requested_at&&p.status!=='planned'?h('span',{class:'num'},fmt(p.requested_at)):'');row('اعتمده',p.approved_by||'');row('وقت التفعيل',p.activated_at?h('span',{class:'num'},fmt(p.activated_at)):'');row('وقت الإغلاق',p.closed_at?h('span',{class:'num'},fmt(p.closed_at)):'');
   var btns=h('div',{class:'mbtns'});
   var me=S.sess.user;
-  if(me.role==='pa'||me.role==='coordinator')btns.append(h('button',{class:'btn',type:'button',onclick:function(){issueCreateForm(p)}},'الإبلاغ عن مشكلة'));
-  var baghdadNow=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Baghdad'}));var baghdadToday=baghdadNow.getFullYear()+'-'+pad(baghdadNow.getMonth()+1)+'-'+pad(baghdadNow.getDate());var validForReactivation=!!p.expiration_date&&String(p.expiration_date).slice(0,10)>=baghdadToday;
-  if((p.status==='planned'||(p.status==='closed'&&validForReactivation))&&canAct()&&!isSafety())btns.append(h('button',{class:'btn primary',type:'button',onclick:function(){activateForm(p)}},p.status==='closed'?'طلب إعادة التفعيل':'طلب تفعيل'));
-  if(p.validation_date)row('تاريخ التحقق',p.validation_date);
-  if(p.expiration_date)row('تاريخ انتهاء الصلاحية',p.expiration_date);
-  if(p.remain_days!=null)row('الأيام المتبقية',String(p.remain_days));
-  if(p.priority!=null)row('الأولوية',String(p.priority));
-  if(p.planned_pa_name)row('PA حسب الجدول',p.planned_pa_name);
-  if(p.comments)row('ملاحظات',p.comments);
+  if(p.status==='planned'&&canAct()&&!isSafety())btns.append(h('button',{class:'btn primary',type:'button',onclick:function(){activateForm(p)}},'طلب تفعيل'));
   if(p.status==='pending'&&isSafety()){btns.append(h('button',{class:'btn primary',type:'button',onclick:function(){approvePermit(p)}},'موافقة على التفعيل'),h('button',{class:'btn danger',type:'button',onclick:function(){rejectForm(p)}},'رفض'));}
   if(p.status==='pending'&&(isCoord()||p.pa_id===me.id))btns.append(armBtn('إلغاء الطلب','تأكيد الإلغاء',function(){cancelReq(p)}));
   if(p.status==='active'&&(isCoord()||p.pa_id===me.id))btns.append(armBtn('إغلاق التصريح','تأكيد الإغلاق',function(b){closePermit(p.id,b)},'primary'));
@@ -587,7 +405,7 @@ function permitModal(id){
 }
 
 /* ---------- approvals ---------- */
-function approvePermit(p,btn){if(btn)btn.disabled=true;call('approve_permit',{p_id:p.id}).then(function(r){if(r.error){toast('تعذرت الموافقة',r.error==='request_expired'?'انتهى وقت الطلب. أرسل PA طلباً جديداً.':'ربما عولج الطلب مسبقاً');}else{closeModal();toast('تمت الموافقة',p.ptw_no+' · ظهر على الخريطة');}return refresh(false);}).catch(function(){toast('تعذرت الموافقة','');if(btn)btn.disabled=false;});}
+function approvePermit(p,btn){if(btn)btn.disabled=true;call('approve_permit',{p_id:p.id}).then(function(r){if(r.error){toast('تعذرت الموافقة','ربما عولج الطلب مسبقاً');}else{closeModal();toast('تمت الموافقة',p.ptw_no+' · ظهر على الخريطة');}return refresh(false);}).catch(function(){toast('تعذرت الموافقة','');if(btn)btn.disabled=false;});}
 function rejectForm(p){
   var why=h('textarea',{class:'in',dir:'auto',placeholder:'سبب الرفض (يظهر للـ PA)'}),er=h('div',{class:'err'}),go=h('button',{class:'btn danger',type:'button'},'تأكيد الرفض');
   go.addEventListener('click',function(){if(!why.value.trim()){er.textContent='اكتب سبب الرفض';return;}go.disabled=true;
@@ -596,7 +414,7 @@ function rejectForm(p){
 }
 function cancelReq(p){call('cancel_request',{p_id:p.id}).then(function(r){closeModal();toast(r.error?'تعذر الإلغاء':'أُلغي الطلب',p.ptw_no);return refresh(false);}).catch(function(){toast('تعذر الإلغاء','');});}
 function pendingPanel(){
-  var me=S.sess.user;if(me.role==='viewer'||me.role==='monitor')return null;
+  var me=S.sess.user;if(me.role==='viewer')return null;
   var l=S.permits.filter(function(p){return p.status==='pending'&&(me.role!=='pa'||p.pa_id===me.id)}).sort(function(a,b){return String(a.requested_at).localeCompare(String(b.requested_at))});
   if(!l.length)return null;
   return h('div',{class:'panel apv'},h('h2',null,isSafety()?'طلبات تفعيل تنتظر موافقتك':'بانتظار موافقة مدير السلامة',h('span',{class:'badge num'},l.length)),
@@ -605,26 +423,8 @@ function pendingPanel(){
         :(me.role==='pa'||isCoord()?armBtn('إلغاء الطلب','تأكيد',function(){cancelReq(p)}):null));})));
 }
 
-function viewMonitorPermits(v){
-  var search=h('input',{class:'in',placeholder:'ابحث برقم التصريح أو المشروع أو المنطقة…'}),list=h('div',{class:'list'});
-  var labels={planned:'مخطط',pending:'بانتظار الموافقة',active:'نشط',closed:'مغلق'};
-  function draw(){var q=search.value.trim().toLowerCase();var rows=S.permits.filter(function(p){return !q||[p.ptw_no,p.project,p.sub_location,p.area_text,areaLabel(p),p.pa_name].join(' ').toLowerCase().indexOf(q)>=0;});
-    list.textContent='';if(!rows.length){list.append(h('div',{class:'empty'},'لا توجد تصاريح مطابقة'));return;}
-    rows.slice().sort(function(a,b){return String(b.created_at||'').localeCompare(String(a.created_at||''));}).forEach(function(p){
-      var card=h('div',{class:'pc '+(p.type||'')},h('div',{class:'r1'},h('b',{class:'no'},'PTW '+p.ptw_no),tagFor(p),h('span',{class:'tag st '+p.status},labels[p.status]||p.status),p.project?h('span',{class:'hint ltr'},p.project):null),
-        h('div',{class:'d'},p.description||p.sub_location||'—'),h('div',{class:'m'},h('span',null,'📍 '+areaLabel(p)),p.pa_name?h('span',null,'PA: '+p.pa_name):null,p.expiration_date?h('span',{class:'num'},'انتهاء الصلاحية: '+p.expiration_date):null),
-        h('button',{class:'btn sm',type:'button',onclick:function(){permitModal(p.id);}},'عرض التفاصيل'));
-      list.append(card);
-    });
-  }
-  search.addEventListener('input',draw);
-  v.append(h('div',{class:'bar'},h('span',{class:'hint'},'عرض جميع التصاريح وسجل حالاتها — صلاحية مشاهدة فقط'),h('span',{class:'sp'}),h('span',{class:'tag'},S.permits.length+' تصريح')));
-  v.append(search,h('div',{class:'panel'},list));draw();
-}
-
 /* ---------- board ---------- */
 function viewBoard(v){
-  v.classList.add('board-view');
   var act=active(),tot=sumBy(act),all=tot.naked+tot.nonNaked+tot.cwp;
   var projects=[];S.permits.forEach(function(p){if(p.project&&projects.indexOf(p.project)<0)projects.push(p.project)});projects.sort();
   v.append(h('div',{class:'bar'},h('span',{class:'pill'},h('i',{class:'dot '+S.conn,id:'dot'}),h('span',{id:'conn'},S.conn==='live'?'متصل':'جارٍ التحميل')),
@@ -638,15 +438,13 @@ function viewBoard(v){
     h('div',{class:'tot non'},h('b',{class:'num'},tot.nonNaked),h('small',null,'Non naked flame')),
     h('div',{class:'tot cwp'},h('b',{class:'num'},tot.cwp),h('small',null,'CWP')),
     h('div',{class:'tot'},h('b',{class:'num'},tot.pob),h('small',null,'POB'))));
-  v.append(h('div',{class:'status-strip'},
-    h('div',{class:'status-mini pending'},h('b',{class:'num'},S.permits.filter(function(p){return p.status==='pending'}).length),h('span',null,'Pending Approval')),
-    h('div',{class:'status-mini reactivation'},h('b',{class:'num'},S.permits.filter(function(p){return p.status==='reactivation_pending'||p.status==='reactivation_requested'}).length),h('span',null,'Reactivation Requests')),
-    h('div',{class:'status-mini closed'},h('b',{class:'num'},S.permits.filter(function(p){return p.status==='closed'||p.status==='expired'}).length),h('span',null,'Closed / Expired'))));
   var pp=pendingPanel();if(pp)v.append(pp);
   var areaSel=h('select',{class:'in',style:'max-width:20rem;direction:ltr','aria-label':'المنطقة',onchange:function(e){S.f.area=e.target.value;renderView();}},h('option',{value:''},'كل المناطق'),S.areas.map(function(a){return h('option',{value:a.id,selected:S.f.area===a.id},a.name)}));
   v.append(h('div',{class:'filters'},
     h('div',{class:'chips'},[['','ALL']].concat(projects.map(function(p){return[p,p]})).map(function(c){return h('button',{class:'chip',type:'button','aria-pressed':String(S.f.project===c[0]),onclick:function(){S.f.project=c[0];renderView();}},c[1])}),
       [['','كل الأنواع']].concat(TYPES.map(function(t){return[t.k,t.en]})).map(function(c){return h('button',{class:'chip',type:'button','aria-pressed':String(S.f.type===c[0]),onclick:function(){S.f.type=c[0];renderView();}},c[1])})),areaSel));
+  // Main dashboard grid: live map with a compact permit summary alongside it.
+  var boardGrid=h('div',{class:'board-grid'});v.append(boardGrid);
   // map (pin size follows the displayed scale so it stays readable on phones)
   var cw=Math.max(v.clientWidth||360,300),dispW=Math.max(680,cw),scale=dispW/MAPW;R=Math.round(Math.max(24,Math.min(46,18/scale)));
   var svg=sv('svg',{id:'map',viewBox:'0 0 '+MAPW+' '+MAPH,role:'img','aria-label':'خريطة الموقع'},sv('image',{href:'map.webp',x:0,y:0,width:MAPW,height:MAPH}));
@@ -680,20 +478,14 @@ function viewBoard(v){
   else if(S.sel){var ps=filtered(act.concat(S.permits.filter(function(p){return p.status==='pending'}))).filter(function(p){return p.area_id===S.sel});if(ps.length)info.append(h('b',{class:'ltr'},areaName(S.sel)),h('div',{class:'list',style:'padding:0'},ps.map(function(p){return permitCard(p)})));}
   var scroller=h('div',{class:'mapscroll'},svg);
   scroller.addEventListener('scroll',function(){S.mapScroll=scroller.scrollLeft;});
-  v.append(h('div',{class:'panel map-panel'},h('h2',null,'Live PTW Map',h('span',{class:'sp'}),h('span',{class:'key'},h('span',null,h('i',{class:'sw naked'}),'Naked flame'),h('span',null,h('i',{class:'sw non'}),'Non naked flame'),h('span',null,h('i',{class:'sw cwp'}),'CWP'),h('span',null,'┅ دائرة متقطعة = بانتظار الموافقة'))),scroller,info));
+  boardGrid.append(h('div',{class:'panel map-panel'},h('h2',null,'Live PTW Map',h('span',{class:'sp'}),h('span',{class:'key'},h('span',null,h('i',{class:'sw naked'}),'Naked flame'),h('span',null,h('i',{class:'sw non'}),'Non naked flame'),h('span',null,h('i',{class:'sw cwp'}),'CWP'),h('span',null,'┅ بانتظار الموافقة'))),scroller,info));
+  var typeTotal=Math.max(1,tot.naked+tot.nonNaked+tot.cwp),a=tot.naked/typeTotal*100,b=tot.nonNaked/typeTotal*100;
+  var donut=h('div',{class:'type-donut',style:'background:conic-gradient(#e43b35 0 '+a+'%,#e9b52d '+a+'% '+(a+b)+'%,#287bd2 '+(a+b)+'% 100%)'},h('div',{class:'donut-hole'},h('b',{class:'num'},all),h('span',null,'Active')));
+  var typePanel=h('div',{class:'panel side-panel'},h('h2',null,'Active Permits by Type'),h('div',{class:'type-summary'},donut,h('div',{class:'type-legend'},h('div',null,h('i',{class:'sw naked'}),'Naked Flame ',h('b',{class:'num'},tot.naked)),h('div',null,h('i',{class:'sw non'}),'Non Naked Flame ',h('b',{class:'num'},tot.nonNaked)),h('div',null,h('i',{class:'sw cwp'}),'CWP ',h('b',{class:'num'},tot.cwp)))));
+  var shiftPanel=h('div',{class:'panel side-panel'},h('h2',null,'Shift Status (Baghdad Time)'),h('div',{class:'shift-cards'},h('div',{class:'shift-card'},h('b',null,'☀ Morning Shift'),h('span',null,'06:00 – 18:00')),h('div',{class:'shift-card'},h('b',null,'☾ Evening Shift'),h('span',null,'18:00 – 06:00'))));
+  boardGrid.append(h('div',{class:'dashboard-side-widgets'},typePanel,shiftPanel));
   if(S.mapScroll==null&&cn)S.mapScroll=Math.max(0,(cx/cn)*scale-scroller.clientWidth/2);
   scroller.scrollLeft=S.mapScroll||0;
-  var pendingCount=S.permits.filter(function(p){return p.status==='pending'}).length;
-  var reactCount=S.permits.filter(function(p){return p.status==='reactivation_pending'||p.status==='reactivation_requested'}).length;
-  var closedCount=S.permits.filter(function(p){return p.status==='closed'||p.status==='expired'}).length;
-  var typeTotal=Math.max(1,all),a1=tot.naked/typeTotal*100,a2=tot.nonNaked/typeTotal*100;
-  var typePanel=h('div',{class:'panel type-panel'},h('h2',null,'Active Permits by Type'),
-    h('div',{class:'type-content'},h('div',{class:'type-donut',style:'background:conic-gradient(#e5242a 0 '+a1+'%,#1685d7 '+a1+'% '+(a1+a2)+'%,#FFFF00 '+(a1+a2)+'% 100%)'},h('b',{class:'num'},all),h('small',null,'Active')),
-      h('div',{class:'type-legend'},h('div',null,h('i',{style:'background:#e5242a'}),'Hot / Naked flame ',h('b',{class:'num'},tot.naked)),h('div',null,h('i',{style:'background:#1685d7'}),'CWP ',h('b',{class:'num'},tot.cwp)),h('div',null,h('i',{style:'background:#FFFF00'}),'Non naked flame ',h('b',{class:'num'},tot.nonNaked)))));
-  var shiftPanel=h('div',{class:'panel shift-panel'},h('h2',null,'Shift Status · Baghdad Time'),h('div',{class:'shift-cards'},
-    h('div',{class:'shift-card morning'},h('b',null,'☀ Morning Shift'),h('span',null,'06:00 – 18:00')),
-    h('div',{class:'shift-card evening'},h('b',null,'☾ Evening Shift'),h('span',null,'18:00 – 06:00'))));
-  v.append(h('div',{class:'dashboard-side-widgets'},typePanel,shiftPanel));
   // areas typed by PAs that are not on the map yet
   var loose={};act.forEach(function(p){if(!p.area_id&&p.area_text)(loose[p.area_text]=loose[p.area_text]||[]).push(p)});
   var lk=Object.keys(loose);
@@ -712,16 +504,8 @@ function viewBoard(v){
   if(!rows.length)tb.append(h('tr',null,h('td',{colspan:6,class:'empty'},'لا توجد تصاريح نشطة'+(S.f.project||S.f.area||S.f.type?' ضمن الفلتر':''))));
   else tb.append(h('tr',{class:'total'},h('td',{class:'ltr'},'Total'),h('td',null,all+' تصريح'),h('td',{class:'c num'},tot.pob),h('td',{class:'c num'},tot.naked),h('td',{class:'c num'},tot.nonNaked),h('td',{class:'c num'},tot.cwp)));
   v.append(h('div',{class:'panel'},h('h2',null,'Active layout حسب المنطقة'),h('div',{class:'scroll'},h('table',null,h('thead',null,h('tr',null,h('th',null,'Area name'),h('th',null,'HSE (PA)'),h('th',{class:'c'},'POB'),h('th',{class:'c'},'Naked flame'),h('th',{class:'c'},'Non naked flame'),h('th',{class:'c'},'CWP'))),tb))));
-  // Show permits closed today or yesterday using Baghdad local dates.
-  var baghdadDate=function(value){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));};
-  var todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  var todayMap={};todayParts.forEach(function(x){todayMap[x.type]=x.value;});
-  var todayKey=todayMap.year+'-'+todayMap.month+'-'+todayMap.day;
-  var yesterdayKey=new Date(Date.UTC(Number(todayMap.year),Number(todayMap.month)-1,Number(todayMap.day)-1)).toISOString().slice(0,10);
-  var recent=S.permits.filter(function(p){if(p.status!=='closed'||!p.closed_at)return false;var d=baghdadDate(p.closed_at);return d===todayKey||d===yesterdayKey;})
-    .sort(function(a,b){return new Date(b.closed_at)-new Date(a.closed_at);});
-  if(recent.length)v.append(h('div',{class:'panel'},h('h2',null,'التصاريح المغلقة اليوم وأمس'),h('div',{class:'list'},recent.map(function(p){return permitCard(p)}))));
-  else v.append(h('div',{class:'panel'},h('h2',null,'التصاريح المغلقة اليوم وأمس'),h('div',{class:'empty'},'لا توجد تصاريح مغلقة اليوم أو أمس')));
+  var recent=S.permits.filter(function(p){return p.status==='closed'});
+  if(recent.length)v.append(h('div',{class:'panel'},h('h2',null,'أُغلقت خلال آخر 24 ساعة'),h('div',{class:'list'},recent.map(function(p){return permitCard(p)}))));
 }
 function cell(c,n){return h('td',{class:'c'},h('span',{class:'cnt '+(n>0?c:'z')},n>0?n:'·'));}
 function uniq(a){var o=[];a.forEach(function(x){if(x&&o.indexOf(x)<0)o.push(x)});return o;}
@@ -759,11 +543,7 @@ function copySummary(){
 function viewPermits(v){
   var me=S.sess.user,q='';
   v.append(h('div',{class:'bar'},h('button',{class:'btn primary',type:'button',onclick:function(){permitForm(null)}},'+ تصريح جديد'),h('span',{class:'sp'})));
-  var baghdadNow=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Baghdad'}));
-  var baghdadToday=baghdadNow.getFullYear()+'-'+pad(baghdadNow.getMonth()+1)+'-'+pad(baghdadNow.getDate());
-  var planned=S.permits.filter(function(p){
-    return p.status==='planned'||(p.status==='closed'&&!!p.expiration_date&&String(p.expiration_date).slice(0,10)>=baghdadToday);
-  }),mine=active().filter(function(p){return isCoord()||p.pa_id===me.id});
+  var planned=S.permits.filter(function(p){return p.status==='planned'}),mine=active().filter(function(p){return isCoord()||p.pa_id===me.id});
   v.append(h('div',{class:'sech'},h('h3',null,isCoord()?'التصاريح النشطة':'تصاريحي النشطة'),h('span',{class:'hint'},mine.length)));
   v.append(h('div',{class:'panel'},mine.length?h('div',{class:'list'},mine.map(function(p){return permitCard(p,armBtn('إغلاق التصريح','تأكيد الإغلاق',function(b){closePermit(p.id,b)}))})):h('div',{class:'empty'},'لا توجد تصاريح نشطة')));
   var pend=S.permits.filter(function(p){return p.status==='pending'&&(isCoord()||p.pa_id===me.id)});
@@ -772,9 +552,9 @@ function viewPermits(v){
   var search=h('input',{class:'in ltr',placeholder:'بحث برقم التصريح أو الوصف أو الموقع',oninput:function(e){q=e.target.value.toLowerCase();draw();},style:'margin:12px 12px 0;width:calc(100% - 24px)'});
   function draw(){listEl.textContent='';var l=planned.filter(function(p){return!q||(p.ptw_no+' '+p.description+' '+p.sub_location+' '+p.project).toLowerCase().indexOf(q)>=0});
     if(!l.length)listEl.append(h('div',{class:'empty'},planned.length?'لا نتائج':'لا توجد تصاريح بانتظار التفعيل'+(isCoord()?'. استورد سجل الطلبات من تبويب الإدارة.':'')));
-    l.forEach(function(p){listEl.append(permitCard(p,h('button',{class:'btn primary sm',type:'button',onclick:function(e){e.stopPropagation();activateForm(p)}},p.status==='closed'?'طلب إعادة التفعيل':'طلب تفعيل')))});}
+    l.forEach(function(p){listEl.append(permitCard(p,h('button',{class:'btn primary sm',type:'button',onclick:function(e){e.stopPropagation();activateForm(p)}},'طلب تفعيل')))});}
   draw();
-  v.append(h('div',{class:'sech'},h('h3',null,'بانتظار التفعيل / إعادة التفعيل'),h('span',{class:'hint'},planned.length)),box);box.append(search,listEl);
+  v.append(h('div',{class:'sech'},h('h3',null,'بانتظار التفعيل'),h('span',{class:'hint'},planned.length)),box);box.append(search,listEl);
 }
 function areaPicker(val,txt){
   var cur=val||(txt?'__other':''),q=h('input',{class:'in',type:'search',placeholder:'ابحث عن المنطقة…','aria-label':'بحث عن المنطقة'}),
@@ -805,7 +585,7 @@ function activateForm(p){
     paSel=h('select',{class:'in'},pas.map(function(u){return h('option',{value:u.id,selected:u.id===S.sess.user.id},u.name)}));}
   go.addEventListener('click',function(){er.textContent='';var ar=area.get();if(!ar.area_id&&!ar.area_text){er.textContent='اختر المنطقة أو اكتب اسمها';return;}go.disabled=true;
     call('activate_permit',{p_id:p.id,p_area:ar.area_id,p_area_text:ar.area_text,p_pob:pob.get(),p_pa:paSel?paSel.value:null}).then(function(r){
-      if(r.error){er.textContent=r.error==='not_planned'?'التصريح مفعّل مسبقاً':(r.error==='expired'?'انتهت صلاحية التصريح':(r.error==='missing_expiration_date'?'لا يمكن إعادة التفعيل قبل تحديد تاريخ انتهاء الصلاحية':(r.error==='request_expired'?'انتهى وقت الطلب بانتهاء الشفت. أرسل طلباً جديداً.':'تعذر التفعيل')));return;}
+      if(r.error){er.textContent=r.error==='not_planned'?'التصريح مفعّل مسبقاً':'تعذر التفعيل';return;}
       closeModal();toast('أُرسل طلب التفعيل',p.ptw_no+' · بانتظار موافقة مدير السلامة');return refresh(false);
     }).catch(function(){er.textContent='تعذر الحفظ، تحقق من الاتصال';}).then(function(){go.disabled=false;});});
   modal('طلب تفعيل '+p.ptw_no,h('div',{style:'display:grid;gap:12px'},h('div',{class:'hint'},'لن يظهر التصريح على الخريطة قبل موافقة مدير السلامة.'),h('div',{class:'desc ltr'},(p.description||p.sub_location||'')+(p.sub_location&&p.description?'\n📍 '+p.sub_location:'')),tagFor(p),
@@ -838,53 +618,27 @@ function permitForm(p){
 
 /* ---------- admin ---------- */
 function viewAdmin(v){
-  var subs=[['monitor','Monitor · التصاريح الفعّالة'],['users','المستخدمون'],['req','طلبات الحساب'],['areas','المناطق'],['import','استيراد السجل']];
+  var subs=[['users','المستخدمون'],['req','طلبات الحساب'],['areas','المناطق'],['import','استيراد السجل']];
   v.append(h('div',{class:'sub'},subs.map(function(s){var b=h('button',{class:'chip',type:'button','aria-pressed':String(S.sub===s[0]),onclick:function(){S.sub=s[0];renderView();}},s[1]);if(s[0]==='req'&&S.pending)b.append(h('span',{class:'badge num'},S.pending));return b;})));
-  if(S.sub==='monitor')adminMonitor(v);else if(S.sub==='users')adminUsers(v);else if(S.sub==='req')adminReq(v);else if(S.sub==='areas')adminAreas(v);else adminImport(v);
-}
-function adminMonitor(v){
-  var list=filtered(active()).slice().sort(function(a,b){return String(a.ptw_no).localeCompare(String(b.ptw_no),undefined,{numeric:true});});
-  var total=sumBy(list),count=total.naked+total.nonNaked+total.cwp;
-  var projects=[];S.permits.forEach(function(p){if(p.status==='active'&&p.project&&projects.indexOf(p.project)<0)projects.push(p.project)});projects.sort();
-  var area=h('select',{class:'in',style:'max-width:220px',onchange:function(e){S.f.area=e.target.value;renderView();}},h('option',{value:''},'كل المناطق'),S.areas.map(function(a){return h('option',{value:a.id,selected:S.f.area===a.id},a.name)}));
-  var type=h('select',{class:'in',style:'max-width:220px',onchange:function(e){S.f.type=e.target.value;renderView();}},h('option',{value:''},'كل الأنواع'),TYPES.map(function(t){return h('option',{value:t.k,selected:S.f.type===t.k},t.en)}));
-  var project=h('select',{class:'in',style:'max-width:220px',onchange:function(e){S.f.project=e.target.value;renderView();}},h('option',{value:''},'كل المشاريع'),projects.map(function(x){return h('option',{value:x,selected:S.f.project===x},x)}));
-  v.append(h('div',{class:'bar'},h('span',{class:'pill'},h('i',{class:'dot '+S.conn}),S.conn==='live'?'متصل':'جارٍ الاتصال'),h('span',{class:'sp'}),h('button',{class:'btn sm',type:'button',onclick:function(){S.f={project:'',area:'',type:''};renderView();}},'مسح الفلاتر')));
-  v.append(h('div',{class:'totals'},h('div',{class:'tot'},h('b',{class:'num'},count),h('small',null,'Total active PTW')),h('div',{class:'tot naked'},h('b',{class:'num'},total.naked),h('small',null,'Naked flame')),h('div',{class:'tot non'},h('b',{class:'num'},total.nonNaked),h('small',null,'Non naked flame')),h('div',{class:'tot cwp'},h('b',{class:'num'},total.cwp),h('small',null,'CWP')),h('div',{class:'tot'},h('b',{class:'num'},total.pob),h('small',null,'POB'))));
-  v.append(h('div',{class:'filters'},h('div',{class:'chips'},project,area,type)));
-  var grouped={};list.forEach(function(p){var key=p.area_id||p.area_text||'بدون منطقة';(grouped[key]=grouped[key]||[]).push(p)});
-  v.append(h('div',{class:'panel'},h('h2',null,'التصاريح الفعّالة حالياً'),list.length?h('div',{class:'list'},list.map(function(p){return h('div',{class:'pc '+p.type},h('div',{class:'r1'},h('span',{class:'no'},p.ptw_no),tagFor(p),h('span',{class:'tag st active'},'نشط'),p.project?h('span',{class:'hint ltr'},p.project):null),h('div',{class:'d ltr'},p.description||p.sub_location||'—'),h('div',{class:'m'},h('span',{class:'ltr'},'📍 '+areaLabel(p)+(p.sub_location?' · '+p.sub_location:'')),p.pa_name?h('span',null,'👷 '+p.pa_name):null,p.activated_at?h('span',{class:'num ltr'},'⏱ '+fmt(p.activated_at)):null,p.shift?h('span',null,p.shift):null,p.manpower?h('span',null,'MP '+p.manpower):null),h('button',{class:'btn sm',type:'button',onclick:function(){monitorPermitDetails(p);}},'عرض التفاصيل'))})):h('div',{class:'empty'},'لا توجد تصاريح فعّالة ضمن الفلاتر الحالية')));
-  v.append(h('div',{class:'panel'},h('h2',null,'ملخص التصاريح حسب المنطقة'),Object.keys(grouped).length?h('div',{class:'scroll'},h('table',null,h('thead',null,h('tr',null,h('th',null,'Area'),h('th',{class:'c'},'Active PTW'),h('th',{class:'c'},'POB'))),h('tbody',null,Object.keys(grouped).map(function(k){var z=sumBy(grouped[k]);return h('tr',null,h('td',null,k),h('td',{class:'c num'},grouped[k].length),h('td',{class:'c num'},z.pob));})))):h('div',{class:'empty'},'لا توجد بيانات')));
-}
-function monitorPermitDetails(p){
-  var kv=h('dl',{class:'kv'});function row(k,val){if(val!=null&&val!=='')kv.append(h('dt',null,k),h('dd',null,val));}
-  row('رقم التصريح',p.ptw_no);row('الحالة','نشط');row('النوع',TNAME[p.type]);row('المنطقة',areaLabel(p));row('الموقع الفرعي',p.sub_location);row('المشروع',p.project);row('الشفت',p.shift);row('PA',p.pa_name);row('عدد العمال',p.manpower);row('POB',p.pob);row('وقت الطلب',p.requested_at&&fmt(p.requested_at));row('وقت الاعتماد',p.approved_at&&fmt(p.approved_at));row('وقت التفعيل',p.activated_at&&fmt(p.activated_at));row('تاريخ انتهاء الصلاحية',p.expiration_date);
-  modal('تفاصيل التصريح '+p.ptw_no,h('div',{style:'display:grid;gap:12px'},kv,p.description?h('div',{class:'desc'},p.description):null,h('p',{class:'hint'},'وضع المشاهدة فقط — لا توجد إجراءات تعديل أو اعتماد أو إغلاق.')));
+  if(S.sub==='users')adminUsers(v);else if(S.sub==='req')adminReq(v);else if(S.sub==='areas')adminAreas(v);else adminImport(v);
 }
 function userForm(u){
   var ed=!!u,x=u||{};
-  var nm=h('input',{class:'in',value:x.name||''}),ph=h('input',{class:'in ltr',type:'tel',value:x.phone||''}),un=h('input',{class:'in ltr',value:x.username||'',placeholder:'مثال: project.manager',autocomplete:'off'}),co=h('input',{class:'in ltr',value:x.company||''}),
-    role=h('select',{class:'in'},['pa','safety','coordinator','viewer','monitor'].map(function(r){return h('option',{value:r,selected:(x.role||'pa')===r},ROLEAR[r])})),
+  var nm=h('input',{class:'in',value:x.name||''}),ph=h('input',{class:'in ltr',type:'tel',value:x.phone||''}),co=h('input',{class:'in ltr',value:x.company||''}),
+    role=h('select',{class:'in'},['pa','safety','coordinator','viewer'].map(function(r){return h('option',{value:r,selected:x.role===r},ROLEAR[r])})),
     pin=h('input',{class:'in ltr',inputmode:'numeric',maxlength:'8',placeholder:ed?'اتركه فارغاً بدون تغيير':'4-8 أرقام',autocomplete:'off'}),er=h('div',{class:'err'}),go=h('button',{class:'btn primary',type:'button'},'حفظ');
-  var phoneField=field('رقم الهاتف',ph),usernameField=field('اسم المستخدم',un);
-  function syncRole(){var mon=role.value==='monitor';phoneField.style.display=mon?'none':'';usernameField.style.display=mon?'':'none';}
-  role.addEventListener('change',syncRole);syncRole();
   go.addEventListener('click',function(){go.disabled=true;er.textContent='';
-    var mon=role.value==='monitor';
-    var action=mon?'save_monitor_user':'save_user';
-    var args=mon?{p_id:ed?x.id:null,p_name:nm.value,p_username:un.value,p_company:co.value,p_pin:pin.value||null}:
-      {p_id:ed?x.id:null,p_name:nm.value,p_phone:ph.value,p_role:role.value,p_company:co.value,p_pin:pin.value||null};
-    call(action,args).then(function(r){
-      if(r.error){er.textContent={bad_input:mon?'أكمل الاسم واسم المستخدم بالشكل الصحيح':'أكمل الاسم والهاتف',bad_pin:'الرمز من 4 إلى 8 أرقام',exists:mon?'اسم المستخدم مستخدم مسبقاً':'الرقم مستخدم لحساب آخر',self_role:'لا يمكنك تغيير دورك',forbidden:'غير مسموح بتعديل هذا الحساب'}[r.error]||'تعذر الحفظ';return;}
+    call('save_user',{p_id:ed?x.id:null,p_name:nm.value,p_phone:ph.value,p_role:role.value,p_company:co.value,p_pin:pin.value||null}).then(function(r){
+      if(r.error){er.textContent={bad_input:'أكمل الاسم والهاتف',bad_pin:'الرمز من 4 إلى 8 أرقام',exists:'الرقم مستخدم لحساب آخر',self_role:'لا يمكنك تغيير دورك'}[r.error]||'تعذر الحفظ';return;}
       closeModal();loadUsers();toast('تم الحفظ','');}).catch(function(){er.textContent='تعذر الحفظ';}).then(function(){go.disabled=false;});});
-  modal(ed?'تعديل مستخدم':'مستخدم جديد',h('div',{style:'display:grid;gap:12px'},field('الاسم الظاهر',nm),usernameField,phoneField,h('div',{class:'row2'},field('الدور',role),field('الشركة',co)),field(ed?'رمز جديد (اختياري)':'الرمز السري PIN',pin),er,go));
+  modal(ed?'تعديل مستخدم':'مستخدم جديد',h('div',{style:'display:grid;gap:12px'},field('الاسم',nm),field('رقم الهاتف',ph),h('div',{class:'row2'},field('الدور',role),field('الشركة',co)),field(ed?'رمز جديد (اختياري)':'الرمز السري PIN',pin),er,go));
 }
 function adminUsers(v){
   var l=S.users.filter(function(u){return u.status==='active'});
   v.append(h('div',{class:'bar'},h('button',{class:'btn primary',type:'button',onclick:function(){userForm(null)}},'+ مستخدم جديد'),h('span',{class:'hint'},l.length+' مستخدم')));
-  v.append(h('div',{class:'panel'},l.length?l.map(function(u){return h('div',{class:'urow'},h('span',{class:'nm'},u.name),h('span',{class:'meta ltr num'},u.role==='monitor'?(u.username||''):u.phone),h('span',{class:'tag st'},ROLEAR[u.role]),u.company?h('span',{class:'meta ltr'},u.company):null,h('span',{class:'sp'}),
+  v.append(h('div',{class:'panel'},l.length?l.map(function(u){return h('div',{class:'urow'},h('span',{class:'nm'},u.name),h('span',{class:'meta ltr num'},u.phone),h('span',{class:'tag st'},ROLEAR[u.role]),u.company?h('span',{class:'meta ltr'},u.company):null,h('span',{class:'sp'}),
     h('button',{class:'btn sm',type:'button',onclick:function(){userForm(u)}},'تعديل'),u.id!==S.sess.user.id?armBtn('حذف','تأكيد',function(){call('delete_user',{p_id:u.id}).then(function(){loadUsers()})},'danger'):null)}):h('div',{class:'empty'},'لا يوجد مستخدمون')));
-  v.append(h('p',{class:'hint'},'حسابات Management Monitor تدخل باسم المستخدم وPIN، أما بقية الحسابات فتدخل برقم الهاتف وPIN. لا يمكن عرض الرموز السرية؛ استخدم «تعديل» لتعيين رمز جديد عند النسيان.'));
+  v.append(h('p',{class:'hint'},'لا يمكن عرض الرموز السرية لأي شخص، وهذا مقصود. استخدم «تعديل» لتعيين رمز جديد عند النسيان.'));
 }
 function adminReq(v){
   var l=S.users.filter(function(u){return u.status==='pending'});
@@ -905,36 +659,27 @@ function adminAreas(v){
 }
 function loadXLSX(){return new Promise(function(res,rej){if(window.XLSX)return res();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=rej;document.head.append(s);});}
 function normType(t){t=String(t||'').toLowerCase();if(/none|non/.test(t))return'nonNaked';if(/naked|hot|spark/.test(t))return'naked';if(/cold|cwp/.test(t))return'cwp';return'';}
-function excelDate(v){
-  if(v==null||v==='')return'';
-  if(v instanceof Date&&!isNaN(v.getTime()))return v.getFullYear()+'-'+pad(v.getMonth()+1)+'-'+pad(v.getDate());
-  if(typeof v==='number'&&isFinite(v)){var d=new Date(Date.UTC(1899,11,30)+Math.round(v)*86400000);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
-  var z=String(v).trim(),m;
-  if((m=z.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/)))return m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);
-  if((m=z.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return m[1]+'-'+pad(+m[2])+'-'+pad(+m[3]);
-  return '';
-}
 function adminImport(v){
   var out=h('div'),file=h('input',{type:'file',accept:'.xlsx,.xls,.csv',class:'in'});
   v.append(h('div',{class:'panel'},h('h2',null,'استيراد سجل الطلبات اليومي (PTW Request)'),h('div',{class:'card',style:'border:0;box-shadow:none'},
-    h('p',{class:'hint',style:'margin:0'},'اختر ملف الإكسل (ورقة Request). يقرأ بيانات التصريح والصلاحية والأولوية واسم PA والملاحظات. أرقام PTW الموجودة يتم تحديثها دون تغيير حالة التفعيل.'),file,out)));
+    h('p',{class:'hint',style:'margin:0'},'اختر ملف الإكسل (ورقة Request). يقرأ الأعمدة: PTW No, Location, Sub Location, Description, Type, Project, Shift, Man power. التصاريح المكررة والمفتوحة تُتجاهل، وتُضاف الجديدة بحالة «بانتظار التفعيل».'),file,out)));
   file.addEventListener('change',function(){var f=file.files[0];if(!f)return;out.textContent='جارٍ القراءة…';
     loadXLSX().then(function(){return f.arrayBuffer()}).then(function(buf){
       var wb=XLSX.read(buf,{type:'array'}),ws=wb.Sheets['Request']||wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''}),hi=-1,i;
       for(i=0;i<Math.min(rows.length,15);i++)if(rows[i].some(function(c){return/^ptw\s*no/i.test(String(c).trim())})){hi=i;break;}
       if(hi<0){out.textContent='لم أجد صف العناوين (PTW No).';return;}
       var hd=rows[hi].map(function(c){return String(c).toLowerCase().replace(/\s+/g,' ').trim()}),ix=function(re){for(var k=0;k<hd.length;k++)if(re.test(hd[k]))return k;return-1;};
-      var c={no:ix(/^ptw no/),loc:ix(/^location/),sub:ix(/^sub location/),desc:ix(/^description/),type:ix(/^type/),proj:ix(/^project/),shift:ix(/^shift/),mp:ix(/man ?power/),valid:ix(/^date of validation|^validation date/),expire:ix(/^date of expiration|^expiration date/),remain:ix(/^remain days|^remaining days/),priority:ix(/^priority/),pa:ix(/^pa name|^planned pa name/),comments:ix(/^comments?|^remarks/)};
+      var c={no:ix(/^ptw no/),loc:ix(/^location/),sub:ix(/^sub location/),desc:ix(/^description/),type:ix(/^type/),proj:ix(/^project/),shift:ix(/^shift/),mp:ix(/man ?power/)};
       var ids={};S.areas.forEach(function(a){ids[a.id]=1});
       var data=[];rows.slice(hi+1).forEach(function(r){var no=String(r[c.no]||'').trim();if(!no)return;var t=normType(r[c.type]);if(!t)return;
         var sub=String(r[c.sub]||'').replace(/\s+/g,' ').trim(),g=guessArea(String(r[c.loc]||''),sub);
-        data.push({ptw_no:no,area_id:ids[g]?g:'',sub_location:sub,description:String(r[c.desc]||'').replace(/\s+/g,' ').trim(),type:t,project:String(r[c.proj]||'').trim(),shift:String(r[c.shift]||'Day').trim()||'Day',manpower:+r[c.mp]||0,validation_date:c.valid>=0?excelDate(r[c.valid]):'',expiration_date:c.expire>=0?excelDate(r[c.expire]):'',remain_days:c.remain>=0?(parseInt(r[c.remain],10)||0):'',priority:c.priority>=0?(parseInt(r[c.priority],10)||0):'',planned_pa_name:c.pa>=0?String(r[c.pa]||'').trim():'',comments:c.comments>=0?String(r[c.comments]||'').trim():''});});
+        data.push({ptw_no:no,area_id:ids[g]?g:'',sub_location:sub,description:String(r[c.desc]||'').replace(/\s+/g,' ').trim(),type:t,project:String(r[c.proj]||'').trim(),shift:String(r[c.shift]||'Day').trim()||'Day',manpower:+r[c.mp]||0});});
       out.textContent='';
       var noArea=data.filter(function(d){return!d.area_id}).length;
       out.append(h('p',null,'تم العثور على ',h('b',{class:'num'},data.length),' تصريح',noArea?' (منها '+noArea+' بدون منطقة مقترحة، يختارها الـ PA عند التفعيل)':''),
         h('div',{class:'scroll'},h('table',{style:'min-width:30rem'},h('thead',null,h('tr',null,['PTW','Type','Area','Sub location','Project'].map(function(x){return h('th',null,x)}))),h('tbody',null,data.slice(0,8).map(function(d){return h('tr',null,h('td',{class:'num'},d.ptw_no),h('td',null,TNAME[d.type]),h('td',{class:'ltr'},d.area_id||'—'),h('td',{class:'ltr'},d.sub_location),h('td',{class:'ltr'},d.project))})))),
         data.length>8?h('p',{class:'hint'},'… و'+(data.length-8)+' أخرى'):null,
-        h('button',{class:'btn primary',type:'button',onclick:function(e){e.target.disabled=true;call('import_permits',{p_rows:data}).then(function(r){toast('اكتمل تحديث الجدول','أُضيف '+(r.added||0)+' · حُدّث '+(r.updated||0)+' · تُجاهل '+(r.skipped||0));file.value='';S.tab='permits';renderShell();return refresh(true);}).catch(function(){out.textContent='فشل الاستيراد';});}},'استيراد '+data.length+' تصريح'));
+        h('button',{class:'btn primary',type:'button',onclick:function(e){e.target.disabled=true;call('import_permits',{p_rows:data}).then(function(r){toast('تم الاستيراد','أُضيف '+r.added+' تصريح · تُجاهل '+r.skipped+' (مكرر أو غير صالح)');file.value='';S.tab='permits';renderShell();return refresh(true);}).catch(function(){out.textContent='فشل الاستيراد';});}},'استيراد '+data.length+' تصريح'));
     }).catch(function(){out.textContent='تعذرت قراءة الملف (تحقق من الاتصال بالإنترنت).';});});
 }
 
