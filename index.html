@@ -276,6 +276,33 @@ body{background:#f3f6fa;color:#17324f}
 .login-hero-safety strong{font-size:clamp(24px,3vw,42px)}.login-hero-safety span{font-size:clamp(14px,1.7vw,24px);font-weight:800}
 @media(max-width:760px){.login-hero-screen{min-height:100vh;padding:10px 12px 0}.login-hero-top{grid-template-columns:1fr 1fr;gap:8px}.login-hero-heading{grid-column:1/-1;grid-row:2}.login-brand-taam{font-size:30px}.login-brand-total{font-size:22px}.login-hero-panel{justify-content:center;padding:24px 0}.login-hero-features{flex-wrap:wrap;gap:10px;padding:12px}.login-hero-features i{display:none}}
 
+
+/* Responsive login layout: prevent image/text overflow and duplicate artwork */
+.login-hero-screen{box-sizing:border-box;width:100%;max-width:100vw;min-height:100vh;min-height:100svh;overflow-x:hidden;background-position:center top;background-size:cover}
+.login-hero-top{display:none!important}
+.login-hero-panel{box-sizing:border-box;width:100%;max-width:100%;justify-content:flex-end;align-items:center;padding:clamp(18px,4vh,44px) clamp(12px,3vw,42px)}
+.login-form-wrap{box-sizing:border-box;max-width:min(360px,100%);min-width:0}
+.login-hero-features{box-sizing:border-box;width:100%;max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere;text-align:center;padding:10px 12px;gap:10px 18px}
+.login-hero-safety{box-sizing:border-box;width:calc(100% + 6vw);max-width:none;overflow-wrap:anywhere}
+@media(max-width:760px){
+  html,body,#app{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+  .login-hero-screen{width:100%;min-height:100svh;height:auto;padding:0 12px 0;background-size:100% auto;background-position:center top;background-repeat:no-repeat;background-color:#071d43;display:flex;flex-direction:column}
+  .login-hero-panel{flex:1 0 auto;justify-content:center;align-items:flex-start;padding:clamp(190px,54vw,330px) 0 18px}
+  .login-form-wrap{width:min(100%,360px);margin:0 auto;padding:16px;border-radius:14px}
+  .login-form-wrap h2{font-size:1.2rem}
+  .login-form-wrap .in{width:100%;max-width:100%;box-sizing:border-box}
+  .login-hero-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;gap:8px 10px;min-height:0;font-size:clamp(11px,3.1vw,15px);line-height:1.35;padding:12px 8px}
+  .login-hero-features i{display:none}
+  .login-hero-safety{width:calc(100% + 24px);margin:0 -12px;padding:12px 10px 16px;gap:4px}
+  .login-hero-safety strong{font-size:clamp(19px,5.4vw,28px);line-height:1.35}
+  .login-hero-safety span{font-size:clamp(11px,3.2vw,16px);line-height:1.4}
+}
+@media(max-width:380px){
+  .login-hero-panel{padding-top:clamp(170px,50vw,220px)}
+  .login-form-wrap{padding:12px}
+  .login-hero-features{grid-template-columns:1fr 1fr}
+}
+
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
