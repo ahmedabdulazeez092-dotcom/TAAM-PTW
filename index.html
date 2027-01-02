@@ -332,6 +332,32 @@ body{background:#f3f6fa;color:#17324f}
   .login-hero-panel .login-form-wrap{width:100%!important;max-width:390px!important;margin:0!important}
 }
 
+
+/* Remove the extra HTML feature strip; the background artwork already contains it */
+.login-hero-features{display:none!important}
+
+
+/* Surgical login-only cleanup: keep the safety footer inside the viewport */
+html:has(.login-hero-screen),body:has(.login-hero-screen){height:100%;min-height:100%;overflow:hidden}
+body:has(.login-hero-screen) #app{height:100svh;min-height:100svh;overflow:hidden}
+body:has(.login-hero-screen) .login-hero-screen{
+  height:100svh!important;min-height:100svh!important;max-height:100svh!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;
+}
+body:has(.login-hero-screen) .login-hero-panel{flex:1 1 auto!important;min-height:0!important}
+body:has(.login-hero-screen) .login-hero-features{flex:0 0 auto!important}
+body:has(.login-hero-screen) .login-hero-safety{flex:0 0 auto!important;margin-bottom:0!important}
+body:has(.login-hero-screen) .hse-ticker{display:none!important}
+@media(max-width:760px){
+  body:has(.login-hero-screen) #app{height:100svh;min-height:100svh}
+  body:has(.login-hero-screen) .login-hero-screen{height:100svh!important;min-height:100svh!important}
+}
+
+
+/* Remove only the duplicated HTML feature strip; the background artwork already contains these features. */
+.login-hero-features{display:none!important}
+
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
@@ -352,7 +378,7 @@ body{background:#f3f6fa;color:#17324f}
 var CFG=window.PTW_CONFIG||{};
 var TYPES=[{k:'naked',cls:'naked',en:'Naked flame',ar:'لهب مكشوف'},{k:'nonNaked',cls:'non',en:'Non naked flame',ar:'بدون لهب مكشوف'},{k:'cwp',cls:'cwp',en:'CWP',ar:'عمل بارد'}];
 var TNAME={naked:'Naked flame',nonNaked:'Non naked flame',cwp:'CWP'};
-var ROLEAR={pa:'PA',coordinator:'مكتب الـ PTW',safety:'مدير السلامة',viewer:'مشاهدة فقط'};
+var ROLEAR={pa:'PA',coordinator:'الإدارة / مكتب الـ PTW',safety:'مدير السلامة',viewer:'مشاهدة فقط',monitor:'مالك الشركة / مراقب'};
 var MAPW=1623,MAPH=917,R=24;
 var COL={naked:{fill:'#FF0000',txt:'#fff',stroke:'#7a0000'},nonNaked:{fill:'#FFFF00',txt:'#000',stroke:'#fff'},cwp:{fill:'#0070C0',txt:'#fff',stroke:'#003a66'}};
 var RULES=[['ratawi|export pipeline','OFFSITE'],['uer','GR-UER'],['kod','BR-K101'],['e-house|substation|lv room|electrical','GR-N-UT'],['flare','BR-FLARE'],['export pump','BR-EXP'],['manifold','BR-MAN'],['new process|process, rack','BR-HP'],['pipe rack|rack','PIPE-RACK'],['process|pr1','BR-PR'],['tcf','TCF'],['stripping|recirc|d&d|instrument air','BR-S-UT'],['workshop','BR-MAB'],['fs cellar','BR-PR'],['all cpf|all locations|main road|smoking|gate|fence|metering','CPF-ALL']];
@@ -485,7 +511,7 @@ function renderLogin(msg){
       S.sess=r;ls('ptw.sess',JSON.stringify(r));startApp();
     }).catch(function(){er.textContent='تعذر الاتصال بالخادم';}).then(function(){go.disabled=false;});}},
     field('رقم الهاتف',ph),field('الرمز السري PIN',pin),er,go,
-    h('button',{type:'button',class:'linkbtn',onclick:monitorLoginForm},'دخول المراقبين فقط'),
+    h('button',{type:'button',class:'linkbtn',onclick:usernameLoginForm},'دخول الإدارة ومالك الشركة (Username)'),
     h('button',{type:'button',class:'linkbtn',onclick:requestForm},'ليس لديك حساب؟ اطلب حساب PA'));
   app.append(h('main',{class:'login-hero-screen'},
     h('header',{class:'login-hero-top'},
@@ -500,18 +526,19 @@ function renderLogin(msg){
   ));
   if(!CFG.SUPABASE_URL||/YOUR-PROJECT/.test(CFG.SUPABASE_URL))er.textContent='لم يتم ضبط config.js بعد (رابط Supabase والمفتاح).';
 }
-function monitorLoginForm(){
-  var ph=h('input',{class:'in ltr',type:'tel',inputmode:'tel',autocomplete:'username',placeholder:'07xx xxx xxxx'});
+function usernameLoginForm(){
+  var un=h('input',{class:'in ltr',type:'text',autocomplete:'username',placeholder:'username',maxlength:'40'});
   var pin=h('input',{class:'in ltr',type:'password',inputmode:'numeric',autocomplete:'current-password',placeholder:'• • • • • •',maxlength:'8'});
-  var er=h('div',{class:'err'}),go=h('button',{class:'btn primary',type:'button'},'دخول المراقبين');
-  go.addEventListener('click',function(){er.textContent='';go.disabled=true;
-    rpc('login',{p_phone:ph.value,p_pin:pin.value}).then(function(r){
-      if(r.error){er.textContent={invalid:'رقم الهاتف أو الرمز غير صحيح',locked:'تم قفل الدخول 10 دقائق بعد محاولات خاطئة كثيرة',pending:'طلبك قيد المراجعة'}[r.error]||'تعذر الدخول';return;}
-      if(!r.user||r.user.role!=='monitor'){er.textContent='هذا الحساب غير مخصص للمراقبين. استخدم دخول المستخدمين العادي.';return;}
+  var er=h('div',{class:'err'}),go=h('button',{class:'btn primary',type:'button'},'دخول');
+  function submit(){er.textContent='';go.disabled=true;
+    rpc('login_by_username',{p_username:un.value,p_pin:pin.value}).then(function(r){
+      if(r.error){er.textContent={invalid:'اسم المستخدم أو الرمز غير صحيح',locked:'تم قفل الدخول 10 دقائق بعد محاولات خاطئة كثيرة'}[r.error]||'تعذر الدخول';return;}
+      if(!r.user||['coordinator','monitor'].indexOf(r.user.role)<0){er.textContent='هذا الحساب غير مخصص لهذا النوع من الدخول.';return;}
       closeModal();S.sess=r;ls('ptw.sess',JSON.stringify(r));startApp();
-    }).catch(function(){er.textContent='تعذر الاتصال بالخادم';}).then(function(){go.disabled=false;});
-  });
-  modal('دخول المراقبين فقط',h('div',{class:'card',style:'border:0;padding:0;box-shadow:none'},field('رقم الهاتف',ph),field('الرمز السري PIN',pin),er,go));
+    }).catch(function(e){console.error(e);er.textContent='تعذر الاتصال بالخادم أو أن تحديث قاعدة البيانات لم يُطبّق بعد.';}).then(function(){go.disabled=false;});
+  }
+  go.addEventListener('click',submit);pin.addEventListener('keydown',function(e){if(e.key==='Enter')submit();});
+  modal('دخول الإدارة ومالك الشركة',h('div',{class:'card',style:'border:0;padding:0;box-shadow:none'},field('اسم المستخدم Username',un),field('الرمز السري PIN',pin),er,go));
 }
 function requestForm(){
   var nm=h('input',{class:'in'}),ph=h('input',{class:'in ltr',type:'tel',inputmode:'tel'}),co=h('input',{class:'in ltr',placeholder:'Company'}),pn=h('input',{class:'in ltr',type:'password',inputmode:'numeric',maxlength:'8'}),er=h('div',{class:'err'});
@@ -887,19 +914,23 @@ function viewAdmin(v){
 }
 function userForm(u){
   var ed=!!u,x=u||{};
-  var nm=h('input',{class:'in',value:x.name||''}),ph=h('input',{class:'in ltr',type:'tel',value:x.phone||''}),co=h('input',{class:'in ltr',value:x.company||''}),
-    role=h('select',{class:'in'},['pa','safety','coordinator','viewer'].map(function(r){return h('option',{value:r,selected:x.role===r},ROLEAR[r])})),
+  var nm=h('input',{class:'in',value:x.name||''}),ph=h('input',{class:'in ltr',type:'tel',value:x.phone||''}),un=h('input',{class:'in ltr',value:x.username||'',placeholder:'username',maxlength:'40'}),co=h('input',{class:'in ltr',value:x.company||''}),
+    role=h('select',{class:'in'},['pa','safety','coordinator','viewer','monitor'].map(function(r){return h('option',{value:r,selected:x.role===r},ROLEAR[r])})),
     pin=h('input',{class:'in ltr',inputmode:'numeric',maxlength:'8',placeholder:ed?'اتركه فارغاً بدون تغيير':'4-8 أرقام',autocomplete:'off'}),er=h('div',{class:'err'}),go=h('button',{class:'btn primary',type:'button'},'حفظ');
+  function syncFields(){var usernameRole=['coordinator','monitor'].indexOf(role.value)>=0;un.parentNode.hidden=!usernameRole;ph.parentNode.hidden=usernameRole;}
+  role.addEventListener('change',syncFields);syncFields();
   go.addEventListener('click',function(){go.disabled=true;er.textContent='';
-    call('save_user',{p_id:ed?x.id:null,p_name:nm.value,p_phone:ph.value,p_role:role.value,p_company:co.value,p_pin:pin.value||null}).then(function(r){
-      if(r.error){er.textContent={bad_input:'أكمل الاسم والهاتف',bad_pin:'الرمز من 4 إلى 8 أرقام',exists:'الرقم مستخدم لحساب آخر',self_role:'لا يمكنك تغيير دورك'}[r.error]||'تعذر الحفظ';return;}
-      closeModal();loadUsers();toast('تم الحفظ','');}).catch(function(){er.textContent='تعذر الحفظ';}).then(function(){go.disabled=false;});});
-  modal(ed?'تعديل مستخدم':'مستخدم جديد',h('div',{style:'display:grid;gap:12px'},field('الاسم',nm),field('رقم الهاتف',ph),h('div',{class:'row2'},field('الدور',role),field('الشركة',co)),field(ed?'رمز جديد (اختياري)':'الرمز السري PIN',pin),er,go));
+    var usernameRole=['coordinator','monitor'].indexOf(role.value)>=0;
+    var req=usernameRole?call('save_user_with_username',{p_id:ed?x.id:null,p_name:nm.value,p_username:un.value,p_phone:null,p_role:role.value,p_company:co.value,p_pin:pin.value||null}):call('save_user',{p_id:ed?x.id:null,p_name:nm.value,p_phone:ph.value,p_role:role.value,p_company:co.value,p_pin:pin.value||null});
+    req.then(function(r){
+      if(r.error){er.textContent={bad_input:'تحقق من الاسم واسم المستخدم أو رقم الهاتف',bad_pin:'الرمز من 4 إلى 8 أرقام',exists:'اسم المستخدم أو رقم الهاتف مستخدم لحساب آخر',self_role:'لا يمكنك تغيير دورك',bad_username:'اسم المستخدم يجب أن يبدأ بحرف إنجليزي ويحتوي 3-40 حرفاً/رقماً أو . _ -'}[r.error]||'تعذر الحفظ';return;}
+      closeModal();loadUsers();toast('تم الحفظ','');}).catch(function(e){console.error(e);er.textContent='تعذر الحفظ؛ تحقق من تطبيق تحديث قاعدة البيانات.';}).then(function(){go.disabled=false;});});
+  modal(ed?'تعديل مستخدم':'مستخدم جديد',h('div',{style:'display:grid;gap:12px'},field('الاسم',nm),field('رقم الهاتف',ph),field('اسم المستخدم Username',un),h('div',{class:'row2'},field('الدور',role),field('الشركة',co)),field(ed?'رمز جديد (اختياري)':'الرمز السري PIN',pin),er,go));
 }
 function adminUsers(v){
   var l=S.users.filter(function(u){return u.status==='active'});
   v.append(h('div',{class:'bar'},h('button',{class:'btn primary',type:'button',onclick:function(){userForm(null)}},'+ مستخدم جديد'),h('span',{class:'hint'},l.length+' مستخدم')));
-  v.append(h('div',{class:'panel'},l.length?l.map(function(u){return h('div',{class:'urow'},h('span',{class:'nm'},u.name),h('span',{class:'meta ltr num'},u.phone),h('span',{class:'tag st'},ROLEAR[u.role]),u.company?h('span',{class:'meta ltr'},u.company):null,h('span',{class:'sp'}),
+  v.append(h('div',{class:'panel'},l.length?l.map(function(u){return h('div',{class:'urow'},h('span',{class:'nm'},u.name),h('span',{class:'meta ltr num'},u.username||u.phone||'—'),h('span',{class:'tag st'},ROLEAR[u.role]),u.company?h('span',{class:'meta ltr'},u.company):null,h('span',{class:'sp'}),
     h('button',{class:'btn sm',type:'button',onclick:function(){userForm(u)}},'تعديل'),u.id!==S.sess.user.id?armBtn('حذف','تأكيد',function(){call('delete_user',{p_id:u.id}).then(function(){loadUsers()})},'danger'):null)}):h('div',{class:'empty'},'لا يوجد مستخدمون')));
   v.append(h('p',{class:'hint'},'لا يمكن عرض الرموز السرية لأي شخص، وهذا مقصود. استخدم «تعديل» لتعيين رمز جديد عند النسيان.'));
 }
