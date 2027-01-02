@@ -312,6 +312,26 @@ body{background:#f3f6fa;color:#17324f}
   .login-form-wrap{margin-left:0;margin-right:0}
 }
 
+
+/* Desktop login card: pin to the physical right side; mobile rules remain intact */
+@media (min-width:761px){
+  .login-hero-screen{position:relative}
+  .login-hero-panel{
+    position:absolute!important;
+    top:27%!important;
+    right:3.2vw!important;
+    left:auto!important;
+    bottom:auto!important;
+    width:min(390px,29vw)!important;
+    padding:0!important;
+    margin:0!important;
+    display:block!important;
+    z-index:5!important;
+    transform:none!important;
+  }
+  .login-hero-panel .login-form-wrap{width:100%!important;max-width:390px!important;margin:0!important}
+}
+
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
