@@ -336,6 +336,24 @@ body{background:#f3f6fa;color:#17324f}
 /* Remove the extra HTML feature strip; the background artwork already contains it */
 .login-hero-features{display:none!important}
 
+
+/* Surgical login-only cleanup: keep the safety footer inside the viewport */
+html:has(.login-hero-screen),body:has(.login-hero-screen){height:100%;min-height:100%;overflow:hidden}
+body:has(.login-hero-screen) #app{height:100svh;min-height:100svh;overflow:hidden}
+body:has(.login-hero-screen) .login-hero-screen{
+  height:100svh!important;min-height:100svh!important;max-height:100svh!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;
+}
+body:has(.login-hero-screen) .login-hero-panel{flex:1 1 auto!important;min-height:0!important}
+body:has(.login-hero-screen) .login-hero-features{flex:0 0 auto!important}
+body:has(.login-hero-screen) .login-hero-safety{flex:0 0 auto!important;margin-bottom:0!important}
+body:has(.login-hero-screen) .hse-ticker{display:none!important}
+@media(max-width:760px){
+  body:has(.login-hero-screen) #app{height:100svh;min-height:100svh}
+  body:has(.login-hero-screen) .login-hero-screen{height:100svh!important;min-height:100svh!important}
+}
+
 </style>
 <meta name="theme-color" content="#D71920">
 <link rel="manifest" href="manifest.webmanifest">
